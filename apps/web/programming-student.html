@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>编程辅导 · 学生演示</title>
+<link rel="stylesheet" href="/teacher/programming-replay.css">
+<script src="/programming-student.js" defer></script>
+</head>
+<body>
+<main>
+<header><a href="/">← 教学系统</a><h1>编程辅导</h1></header>
+<form id="login">
+  <label for="token">演示学生令牌</label>
+  <input id="token" type="password" required autocomplete="off">
+  <button>加载虚构题库</button>
+</form>
+<p id="status" role="status"></p>
+<section id="workspace" hidden>
+  <form id="attempt">
+    <label for="assignment">练习题</label>
+    <select id="assignment"></select>
+    <p id="statement"></p>
+    <label for="source">虚构提交代码</label>
+    <textarea id="source" rows="12" cols="52" readonly></textarea>
+    <button id="submit">提交并查看提示</button>
+  </form>
+</section>
+<section id="feedback" hidden aria-live="polite">
+  <h2>辅导反馈</h2><p id="hint"></p><p id="outcome"></p>
+</section>
+</main>
+</body>
+</html>

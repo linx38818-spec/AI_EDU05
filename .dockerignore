@@ -1,0 +1,21 @@
+# 构建上下文黑名单——尤其是 zjs-config/，里面是 kubeconfig 和 Harbor 凭证，
+# 绝不能进 docker build 的上下文（daemon 会先把整个上下文打包），更不能被 COPY 进镜像层。
+zjs-config/
+.git/
+.github/
+__pycache__/
+*.pyc
+.venv/
+venv/
+var/
+*.db
+*.db-wal
+*.db-shm
+config.yaml
+.env
+docs/
+tests/
+*.pptx
+*.pdf
+*.png
+node_modules/

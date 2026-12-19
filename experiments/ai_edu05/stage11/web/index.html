@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="access" content="@ACCESS@"><title>AI_EDU05 人工标注工作台</title><link rel="stylesheet" href="/style.css"><script defer src="/workbench.js"></script></head>
+<body><header><div><h1>人工标注工作台</h1><p id="progress" role="status">正在读取本地样本</p></div><nav id="tabs" aria-label="审核模块"></nav></header>
+<div class="layout"><aside><label>处理状态<select id="filter"><option value="">全部状态</option><option value="pending">待处理</option><option value="approved_human">已确认</option><option value="rejected_human">已拒绝</option><option value="skipped_human">已跳过</option></select></label>
+<label id="focus-filter-wrap" hidden>复核优先级<select id="focus-filter"><option value="">全部优先级</option><option value="focus">重点复核</option><option value="regular">常规项</option></select></label>
+<label>搜索编号或题目<input id="search"></label><div id="queue"></div></aside>
+<main><section id="detail"></section><section id="editor" hidden><h2>人工判断</h2><p>辅助草稿仅供参考。填写证据后，再逐条确认。</p><form id="form"></form><div class="actions">
+<button data-action="confirm" class="primary">确认本条</button><button data-action="save">保存修改</button><button data-action="reject">拒绝</button><button data-action="skip">暂时跳过</button><span id="status" role="status"></span></div></section>
+<section><h2>导出</h2><div class="actions" id="export"><button data-format="csv">CSV</button><button data-format="json">JSON</button><button data-format="xlsx">Excel</button><button data-format="history">修改记录</button></div></section>
+</main></div></body></html>

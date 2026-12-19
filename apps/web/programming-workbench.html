@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>学生工作台 · AI_EDU05</title>
+  <link rel="stylesheet" href="/programming-workbench.css">
+  <script src="/programming-workbench.js" defer></script>
+</head>
+<body>
+  <header class="top"><a href="/">AI_EDU05</a><nav aria-label="主导航"><a href="/programming-workbench.html" aria-current="page">学生工作台</a><a href="/teacher/programming-replay.html">教师回放</a><a href="/programming-evidence.html">实验记录</a></nav></header>
+  <main class="shell">
+    <div class="heading"><h1>学生工作台</h1><p id="model-mode"></p></div>
+    <form class="login panel" id="login">
+      <label for="token">学生演示令牌</label>
+      <input id="token" type="password" autocomplete="off" required>
+      <button>进入工作台</button>
+    </form>
+    <p role="status" id="status"></p>
+    <div class="workspace" id="workspace" hidden>
+      <form class="panel editor" id="attempt">
+        <label for="assignment">练习题</label><select id="assignment"></select>
+        <p id="statement" class="secondary"></p>
+        <label for="source">Python 代码</label>
+        <textarea id="source" rows="13" maxlength="16384" spellcheck="false" autocapitalize="off" required></textarea>
+        <label for="message">本轮想检查什么？</label>
+        <input id="message" maxlength="600" placeholder="可选，例如循环的边界条件">
+        <div class="buttons"><button id="submit">提交代码与追问</button><button type="button" class="quiet" id="restart">新会话</button></div>
+      </form>
+      <div>
+        <section class="panel" aria-label="辅导对话">
+          <h2>辅导对话</h2>
+          <ol class="dialogue" id="dialogue" aria-live="polite"></ol>
+        </section>
+        <section class="panel evidence" id="evidence" hidden>
+          <h2>本轮验证</h2><p id="diagnosis"></p><p id="counts"></p>
+          <ul id="findings"></ul><ul id="tests"></ul>
+          <h3>执行过程</h3><ol class="stages" id="stages"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,633 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI_EDU05 programming evaluation sample v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sample_id",
+    "assignment_id",
+    "prompt",
+    "submission",
+    "reference",
+    "cases",
+    "annotation",
+    "source",
+    "partition"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "assignment_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "statement",
+        "input_spec",
+        "output_spec"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "input_spec": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "output_spec": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "submission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "source",
+        "digest"
+      ],
+      "properties": {
+        "language": {
+          "const": "python"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "digest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "reference": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "version"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "stdin",
+          "expected_stdout",
+          "actual"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+          },
+          "role": {
+            "enum": [
+              "normal",
+              "boundary",
+              "reproducer",
+              "other"
+            ]
+          },
+          "stdin": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "expected_stdout": {
+            "type": "string",
+            "maxLength": 16384
+          },
+          "actual": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "stdout"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "passed",
+                  "assertion_failed",
+                  "runtime_error",
+                  "timeout",
+                  "memory_limit",
+                  "output_limit",
+                  "unavailable",
+                  "not_run"
+                ]
+              },
+              "stdout": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "human_review",
+        "rubric_version",
+        "reviewer_ref",
+        "issues",
+        "errors"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unannotated",
+            "draft",
+            "adjudication",
+            "final"
+          ]
+        },
+        "human_review": {
+          "enum": [
+            "not_reviewed",
+            "reviewed",
+            "disputed"
+          ]
+        },
+        "rubric_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+        },
+        "reviewer_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z0-9._-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "kind",
+              "rule_code",
+              "location",
+              "root_cause",
+              "knowledge_points",
+              "evidence_case_ids",
+              "certainty"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "primary",
+                  "secondary",
+                  "undetermined"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "syntax",
+                  "runtime",
+                  "logic",
+                  "boundary",
+                  "function_parameter",
+                  "data_structure",
+                  "other",
+                  "unknown"
+                ]
+              },
+              "rule_code": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4,
+                    "pattern": "^[A-Z][0-9]{3}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "location": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "start_line",
+                      "end_line"
+                    ],
+                    "properties": {
+                      "start_line": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "end_line": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "start_column": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "end_column": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "root_cause": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "knowledge_points": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32,
+                  "pattern": "^[A-Z][A-Z0-9_-]*$"
+                },
+                "minItems": 0,
+                "maxItems": 16
+              },
+              "evidence_case_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+                },
+                "minItems": 0,
+                "maxItems": 16
+              },
+              "certainty": {
+                "enum": [
+                  "confirmed",
+                  "plausible",
+                  "unknown"
+                ]
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 16
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "final"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "human_review": {
+                "const": "reviewed"
+              },
+              "reviewer_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[A-Za-z0-9._-]+$"
+              },
+              "errors": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "provenance_ref",
+        "generation_ref",
+        "subject_group",
+        "authorization",
+        "authorization_ref",
+        "deidentification"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "real_student",
+            "public",
+            "human_written",
+            "ai_synthetic"
+          ]
+        },
+        "provenance_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "generation_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subject_group": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z0-9._-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authorization": {
+          "enum": [
+            "pending",
+            "development_only",
+            "approved",
+            "denied"
+          ]
+        },
+        "authorization_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z0-9._-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deidentification": {
+          "enum": [
+            "pending",
+            "completed",
+            "not_applicable"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "real_student"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subject_group": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[A-Za-z0-9._-]+$"
+              },
+              "deidentification": {
+                "enum": [
+                  "pending",
+                  "completed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ai_synthetic"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "generation_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "authorization": {
+                "const": "approved"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "authorization_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[A-Za-z0-9._-]+$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "partition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "split",
+        "task_family",
+        "dataset_version"
+      ],
+      "properties": {
+        "split": {
+          "enum": [
+            "unassigned",
+            "development",
+            "final_evaluation"
+          ]
+        },
+        "task_family": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "partition": {
+            "properties": {
+              "split": {
+                "const": "final_evaluation"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "authorization": {
+                "const": "approved"
+              },
+              "deidentification": {
+                "enum": [
+                  "completed",
+                  "not_applicable"
+                ]
+              }
+            }
+          },
+          "annotation": {
+            "properties": {
+              "status": {
+                "const": "final"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

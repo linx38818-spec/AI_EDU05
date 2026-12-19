@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI_EDU05 stage 10 candidate v1",
+  "type": "object",
+  "required": [
+    "id",
+    "family",
+    "title",
+    "statement",
+    "input_spec",
+    "output_spec",
+    "source",
+    "reference",
+    "cases",
+    "difficulty",
+    "kind",
+    "lines",
+    "knowledge",
+    "root_cause",
+    "review",
+    "provenance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "input_spec": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "output_spec": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "stdin",
+          "stdout"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "stdin": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "stdout": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "difficulty": {
+      "enum": [
+        "intro",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "syntax",
+        "logic",
+        "boundary",
+        "runtime"
+      ]
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 400
+      }
+    },
+    "knowledge": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 50
+      }
+    },
+    "root_cause": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1500
+    },
+    "review": {
+      "const": "draft_unreviewed"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "kind",
+        "origin",
+        "original_id",
+        "revision",
+        "license",
+        "adaptation"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "constructed_assisted",
+            "public_benchmark"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "original_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "adaptation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "code_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "reference_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "test_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "source_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "public_benchmark"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "code_path",
+              "reference_path",
+              "test_path",
+              "source_sha256"
+            ],
+            "properties": {
+              "license": {
+                "const": "MIT"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

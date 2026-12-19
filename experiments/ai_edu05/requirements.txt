@@ -1,0 +1,2 @@
+-r ../../apps/mcp/requirements.txt
+langgraph==1.0.10

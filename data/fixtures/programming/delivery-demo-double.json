@@ -1,0 +1,27 @@
+{
+  "id": "delivery-demo-double",
+  "origin": "synthetic_development",
+  "title": "演示题：计算整数的两倍",
+  "statement": "读入一个整数 n，输出 n 的两倍。这是随源码公开的演示题，两个测试均公开。",
+  "input_spec": "一行十进制整数。",
+  "output_spec": "一行十进制整数。",
+  "knowledge_points": ["PY-01-01"],
+  "reference": "n = int(input())\nprint(n * 2)\n",
+  "incorrect": "n = int(input())\nprint(n + 2)\n",
+  "error_type": "logic",
+  "root_cause": "把乘以 2 写成加 2。",
+  "verification_method": "对照公开样例 5 → 10 和 0 → 0。",
+  "cases": [
+    {"id": "normal", "stdin": "5\n", "stdout": "10\n"},
+    {"id": "boundary", "stdin": "0\n", "stdout": "0\n"}
+  ],
+  "verification": {
+    "id": "double_operator",
+    "line": 2,
+    "before": "print(n + 2)",
+    "after": "print(n * 2)",
+    "requires_rule": null,
+    "hints": ["结果应该跟原输入成什么关系？", "检查第二行的运算符。", "给 n 取 5，分别算出加 2 与乘 2 的结果。"],
+    "diagnosis_type": "logic"
+  }
+}

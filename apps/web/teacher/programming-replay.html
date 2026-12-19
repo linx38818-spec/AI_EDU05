@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>编程辅导回放 · 教师工作台</title>
+<link rel="stylesheet" href="/programming-workbench.css">
+<link rel="stylesheet" href="/teacher/programming-replay.css">
+<script src="/teacher/programming-replay.js" defer></script>
+</head>
+<body class="replay">
+<header class="top"><a href="/">AI_EDU05</a><nav aria-label="主导航"><a href="/programming-workbench.html">学生工作台</a><a href="/teacher/programming-replay.html" aria-current="page">教师回放</a><a href="/programming-evidence.html">实验记录</a></nav></header>
+<main class="shell">
+  <h1>教师回放</h1>
+  <form id="login">
+    <label for="token">教师令牌</label>
+    <input id="token" type="password" autocomplete="off" required>
+    <button>加载授权会话</button>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="layout" hidden>
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">会话</h2>
+      <form id="lookup">
+        <label for="run-id">本轮互动 ID</label>
+        <input id="run-id" required maxlength="32" pattern="[0-9a-f]{32}">
+        <button>查看</button>
+      </form>
+      <ul id="sessions"></ul>
+    </section>
+    <article id="detail" hidden>
+      <h2 id="assignment"></h2><p id="metadata"></p>
+      <div id="turns" class="buttons" aria-label="会话轮次"></div>
+      <h3>学生提交</h3><pre id="source"></pre>
+      <h3>执行轨迹</h3><ol id="steps"></ol>
+    </article>
+  </div>
+</main>
+</body>
+</html>

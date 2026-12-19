@@ -1,0 +1,26 @@
+:root { color-scheme: light; font: 16px/1.55 system-ui,sans-serif; color: #142733; background: #edf2f1; }
+body { margin: 0; }
+main { max-width: 1120px; margin: 0 auto; padding: 2rem clamp(1rem,5vw,3rem); }
+header { border-bottom: 1px solid #aebdbb; margin-bottom: 1.4rem; }
+header a { color: #155b55; font-weight: 650; text-decoration: none; }
+h1 { font-size: clamp(1.65rem,5vw,2.4rem); margin: .4rem 0 1rem; }
+h2,h3 { margin-top: .25rem; }
+form { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem; }
+input,button { font: inherit; border-radius: .45rem; padding: .48rem .72rem; border: 1px solid #8fa6a2; }
+button { background: #165e56; color: white; cursor: pointer; }
+button:focus-visible,a:focus-visible,input:focus-visible { outline: 3px solid #ce822d; outline-offset: 2px; }
+#layout:not([hidden]) { display: grid; grid-template-columns: minmax(14rem, .8fr) minmax(0, 2fr); gap: 1rem; }
+section,article { border: 1px solid #c6d3d0; border-radius: .65rem; background: white; padding: 1rem; min-width: 0; }
+ul { padding: 0; list-style: none; }
+ol { padding-left: 1.5rem; }
+li { margin: .45rem 0; }
+#sessions button { text-align: left; width: 100%; background: #f5faf8; color: #17443f; }
+#sessions button[aria-pressed=true] { background: #165e56; color: white; }
+pre { overflow: auto; background: #eef4f2; padding: .75rem; border-radius: .35rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#metadata,#status,time { color: #4b6663; }
+@media (max-width: 700px) { #layout:not([hidden]) { grid-template-columns: 1fr; } }
+#sessions { max-height: 68vh; overflow-y: auto; padding: .15rem .3rem; }
+.replay .top { margin: 0; border: 0; }
+.replay .top a { color: inherit; }
+.replay .shell { max-width: 1180px; padding: 0; margin-top: 2rem; }
+.replay #turns { margin-bottom: 1rem; }
