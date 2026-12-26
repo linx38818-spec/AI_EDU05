@@ -131,6 +131,7 @@ def run_python_sandbox(
 def run_assignment_tests(
     assignment_id: Annotated[str, Field(strict=True, max_length=40, pattern=r"^[a-z0-9][a-z0-9-]*$")],
     source: ExecutionSource,
+    budget_ms: Annotated[int, Field(strict=True, ge=250, le=4000)] | None = None,
 ) -> AssignmentResult:
     """逐用例在 Docker 中测试提交，仅返回用例编号与判定状态。"""
     directory = getenv("AIEDU05_ASSIGNMENTS_DIR")
@@ -139,7 +140,19 @@ def run_assignment_tests(
     if assignment is None:
         raise ToolError("找不到该作业。")
     try:
-        return run_tests(DockerSandbox.from_environment(), assignment, source)
+        # Structured traces require a host-enabled study scope and a teaching identity.
+        trace_course=getenv("AIEDU_MCP_RUNTIME_COURSE","")
+        allow_trace=False
+        if directory and trace_course:
+            try:
+                access.require_course(trace_course)
+                access.require_principal()
+            except access.QueryAccessError:
+                pass
+            else:
+                allow_trace=True
+        return run_tests(DockerSandbox.from_environment(), assignment, source,
+                         include_runtime_trace=allow_trace,budget_ms=budget_ms)
     except (SandboxUnavailable, ValueError) as exc:
         raise ToolError(str(exc)) from None
 

@@ -17,12 +17,12 @@
 | 辅导 | 基础追问及 AST 错误模式 | 六个 MCP 工具、Docker、确定性编排、ReAct、分级提示与护栏 |
 | 应用与研究 | 教学应用、原有测试 | FastAPI 编程工作台与教师回放、配对评测、盲评导出、预算与续跑 |
 
-技术栈为 Python 3.11、FastAPI、MCP Python SDK、Docker、Python AST、SQLite、LangGraph 和 pytest。DeepSeek 通过统一模型网关按授权接入，默认离线。完整数据流见[系统架构图](docs/AI_EDU05/SYSTEM_ARCHITECTURE.md)。
+答辩工作台使用 Python 3.13、FastAPI、MCP Python SDK、Docker、Python AST、SQLite、LangGraph 和 pytest。隔离镜像使用 Python 3.11。DeepSeek 通过统一模型网关接入，工作台默认离线。完整数据流见[系统架构图](docs/AI_EDU05/SYSTEM_ARCHITECTURE.md)。
 
 ## 启动与验证
 
 ```sh
-python3.11 -m venv .venv
+python3.13 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r apps/api/requirements-programming.txt -r experiments/ai_edu05/requirements.txt pytest
 python scripts/programming_workbench.py
@@ -37,4 +37,6 @@ python -m apps.mcp.server
 
 MCP 的 stdio 服务由客户端启动。详细步骤见[安装、启动与部署](docs/AI_EDU05/DEPLOYMENT.md)、[工程验证报告](docs/AI_EDU05/GITHUB_ENGINEERING_VERIFICATION.md)和[正式实验协议](docs/AI_EDU05/AI_EDU05_FORMAL_EXPERIMENT_PROTOCOL.md)。
 
-交付基线为本机研究提交 `cece392`。正式数据、隐藏测试及其答案、人工标签和原始实验记录由研究工作区受控保管。正式运行需离线核准的数据与独立的外发、预算授权。上游与第三方归属见 [NOTICE](NOTICE.md)。
+## 交付版本
+
+答辩工程基线为本机研究提交 `c945ce098d58f080cc18674a1c0f62a78996f7d4`。本仓沿用既有提交历史，选入该基线的验证器、运行时证据和工作台相关源码，配套提供虚构演示练习。正式实验数据、人工标签及模型原始记录由研究工作区受控保管。[版本范围](RELEASE_STATUS.md) · [上游与第三方署名](NOTICE.md)

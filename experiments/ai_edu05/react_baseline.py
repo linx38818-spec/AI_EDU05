@@ -12,6 +12,7 @@ from typing import TypedDict
 from packages.agents.programming_tutor import MAX_CONTAINER_RUNS
 from packages.core.config import ROOT
 from packages.llm import gateway
+from packages.programming.assignments import EXCEPTIONS
 from packages.programming.answer_leakage import FALLBACK, guard_feedback
 
 
@@ -24,8 +25,8 @@ TOOLS = {
     "search_course_materials": "定位获准课程资料",
 }
 TYPES = ("syntax", "runtime", "logic", "boundary", "function_parameter", "data_structure", "other")
-STATUSES = ("ok", "syntax_error", "runtime_error", "output_limit", "memory_limit",
-            "timeout", "passed", "assertion_failed", "not_found", "knowledge_point_not_found")
+STATUSES = ("budget_exhausted", "not_run_budget", "ok", "syntax_error", "runtime_error", "output_limit", "memory_limit",
+            "timeout", "passed", "assertion_failed", "insufficient_evidence", "not_found", "knowledge_point_not_found")
 STATIC_RULE = re.compile(r"[A-Z][0-9]{3}")
 LIMIT_SECONDS = 30
 LIMIT_ROUNDS = 7
@@ -124,6 +125,15 @@ def summarize(tool, data, question):
         allowed = {case.id for case in question.assignment.cases}
         row["cases"] = [{"id": case["case_id"], "status": _status(case["status"])}
                         for case in data["cases"] if case["case_id"] in allowed]
+        if (len(row["cases"])!=len(data["cases"]) or len(row["cases"])!=len(allowed)
+                or {c["id"] for c in row["cases"]}!=allowed
+                or data.get("assignment_id",question.assignment.id)!=question.assignment.id):
+            return {"tool":tool,"status":"tool_error"}
+        for case, raw in zip(row["cases"],data["cases"],strict=True):
+            if raw.get("exception_hint") in EXCEPTIONS and case["status"] in ("syntax_error","runtime_error"):
+                case["exception_hint"]=raw["exception_hint"]
+                if _valid_position(raw.get("trigger_line")):
+                    case["trigger_line"]=raw["trigger_line"]
         row["passed"] = sum(case["status"] == "passed" for case in row["cases"])
     elif tool == "run_python_sandbox":
         row["exit_code"] = data["exit_code"]
@@ -244,7 +254,7 @@ class ReactBaseline:
         return run
 
 
-def local_stdio(db_path, token, course, rules_file=None, *, assignments_dir=None):
+def local_stdio(db_path, token, course, rules_file=None, *, assignments_dir=None, runtime_trace=False):
     """整个实验只使用本机 stdio 和本地虚构库。"""
     from mcp import Client, StdioServerParameters
 
@@ -254,6 +264,8 @@ def local_stdio(db_path, token, course, rules_file=None, *, assignments_dir=None
     env.update(AIEDU_MCP_DB_PATH=str(db_path), AIEDU_MCP_AUTH_TOKEN=token, AIEDU_MCP_COURSES=course)
     if rules_file is not None:
         env["AIEDU05_RULES_FILE"] = str(rules_file)
+    if runtime_trace:
+        env["AIEDU_MCP_RUNTIME_COURSE"]=course
     if assignments_dir is not None:
         env["AIEDU05_ASSIGNMENTS_DIR"] = str(assignments_dir)
     return Client(StdioServerParameters(command=sys.executable, args=["-m", "apps.mcp.server"],

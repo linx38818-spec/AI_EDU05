@@ -12,12 +12,12 @@ AI_EDU05 is a graduation project built on [AI_EDU](https://github.com/codesoldie
 | Tutoring | Questioning and basic AST error patterns | Six MCP tools, Docker-backed testing, verified hypotheses, staged hints and answer-leakage guardrails |
 | Application and evaluation | Educational platform and tests | FastAPI learner workbench, role-scoped teacher replay, ReAct baseline, paired evaluation, blind-review export, budgeting and resume |
 
-The MCP service offers static analysis, sandbox execution, assignment testing, read-only learner-state access, error-pattern lookup and course-material search. The stack uses Python 3.11, FastAPI, the MCP Python SDK, Docker, the Python AST, SQLite, LangGraph and pytest. DeepSeek is optional and enabled only for authorized runs. The default demo is offline.
+The MCP service offers static analysis, sandbox execution, assignment testing, read-only learner-state access, error-pattern lookup and course-material search. The defense workbench runs on Python 3.13 with FastAPI, the MCP Python SDK, SQLite, LangGraph and pytest. The isolated Docker image runs Python 3.11. The local demo starts in offline mode.
 
 ## Quick start
 
 ```sh
-python3.11 -m venv .venv
+python3.13 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r apps/api/requirements-programming.txt -r experiments/ai_edu05/requirements.txt pytest
 python scripts/programming_workbench.py
@@ -32,4 +32,4 @@ python -m apps.mcp.server
 
 The MCP process serves stdio clients. See the [architecture](docs/AI_EDU05/SYSTEM_ARCHITECTURE.md), [deployment guide](docs/AI_EDU05/DEPLOYMENT.md), and [engineering verification report](docs/AI_EDU05/GITHUB_ENGINEERING_VERIFICATION.md).
 
-This delivery derives from research commit `cece392`. Formal samples, scoring labels, hidden cases and raw research evidence are kept in the controlled research workspace. The formal evaluator requires locally approved inputs and authorization for any external calls. See [NOTICE](NOTICE.md) for upstream and third-party attribution.
+The defense engineering baseline is research commit `c945ce098d58f080cc18674a1c0f62a78996f7d4`. This repository preserves its existing delivery history and includes selected verifier, runtime evidence and workbench source from that baseline. A fictional exercise is provided for the public demo. Formal datasets, human annotations and raw model records are kept in the controlled research workspace. [Release scope](RELEASE_STATUS.md) · [Upstream and third-party notices](NOTICE.md)

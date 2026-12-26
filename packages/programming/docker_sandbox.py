@@ -21,7 +21,11 @@ MAX_STDIN = 4_096
 MAX_OUTPUT_BYTES = 16_384
 JOB_LABEL = "edu.aiedu05.sandbox=true"
 RUN_SLOTS = BoundedSemaphore(2)
-EngineStatus = Literal["ok", "syntax_error", "runtime_error", "timeout", "memory_limit", "output_limit"]
+EngineStatus = Literal["budget_exhausted", "ok", "syntax_error", "runtime_error", "timeout", "memory_limit", "output_limit"]
+
+
+class ExecutionBudgetExpired(RuntimeError):
+    """A caller may end optional verification without treating a candidate as false."""
 
 
 class SandboxUnavailable(RuntimeError):
@@ -57,17 +61,25 @@ class DockerSandbox:
             raise SandboxUnavailable("Docker CLI 不可用。")
         return cls(docker, os.getenv("AIEDU05_DOCKER_SOCKET", ""), os.getenv("AIEDU05_DOCKER_IMAGE", ""))
 
-    def _control(self, *args: str) -> subprocess.CompletedProcess:
+    def _control(self, *args: str, deadline: float | None = None) -> subprocess.CompletedProcess:
+        remaining = 10 if deadline is None else min(10, deadline - time.monotonic())
+        if remaining <= 0:
+            raise ExecutionBudgetExpired
         try:
             return subprocess.run(
                 [*self.command, *args], stdin=subprocess.DEVNULL, capture_output=True,
-                timeout=10, check=False, env={},
+                timeout=remaining, check=False, env={},
             )
-        except (OSError, subprocess.TimeoutExpired):
+        except subprocess.TimeoutExpired:
+            if deadline is not None:
+                raise ExecutionBudgetExpired from None
+            raise SandboxUnavailable("Docker 控制请求未完成。") from None
+        except OSError:
             raise SandboxUnavailable("Docker 控制请求未完成。") from None
 
-    def _verify_engine(self) -> None:
-        info = self._control("info", "--format", "{{json .}}")
+    def _verify_engine(self, *, deadline: float | None = None) -> None:
+        bound = {} if deadline is None else {"deadline":deadline}
+        info = self._control("info", "--format", "{{json .}}", **bound)
         if info.returncode:
             raise SandboxUnavailable("Docker 守护进程不可用。")
         data = json.loads(info.stdout)
@@ -76,7 +88,7 @@ class DockerSandbox:
                       for entry in data.get("SecurityOptions") or [])
         if data.get("OSType") != "linux" or not seccomp or not all(data.get(key) for key in required):
             raise SandboxUnavailable("Docker 缺少必需的 Linux 隔离或资源控制。")
-        inspected = self._control("image", "inspect", "--format", "{{json .Config}}", self.image_id)
+        inspected = self._control("image", "inspect", "--format", "{{json .Config}}", self.image_id, **bound)
         if inspected.returncode:
             raise SandboxUnavailable("未找到配置的沙箱镜像。")
         config = json.loads(inspected.stdout)
@@ -96,7 +108,8 @@ class DockerSandbox:
             self.image_id, "-I", "-B", "-u", "/opt/aiedu/runner.py",
         ]
 
-    def run(self, source: str, stdin: str = "", timeout_seconds: int = 3) -> ExecutionResult:
+    def run(self, source: str, stdin: str = "", timeout_seconds: int = 3, *,
+            deadline: float | None = None) -> ExecutionResult:
         if not source.strip() or len(source) > MAX_SOURCE or len(stdin) > MAX_STDIN:
             raise ValueError("源码为空或输入超出限制。")
         if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 5:
@@ -104,24 +117,31 @@ class DockerSandbox:
         if not RUN_SLOTS.acquire(blocking=False):
             raise SandboxUnavailable("沙箱运行名额已满，请稍后重试。")
         try:
-            return self._run_container(source, stdin, timeout_seconds)
+            return self._run_container(source, stdin, timeout_seconds, deadline=deadline)
+        except ExecutionBudgetExpired:
+            return ExecutionResult("budget_exhausted", None, "", "", False, 0)
         finally:
             RUN_SLOTS.release()
 
-    def _run_container(self, source: str, stdin: str, timeout_seconds: int) -> ExecutionResult:
-        self._verify_engine()
+    def _run_container(self, source: str, stdin: str, timeout_seconds: int, *,
+                       deadline: float | None = None) -> ExecutionResult:
+        bound = {} if deadline is None else {"deadline":deadline}
+        self._verify_engine(**bound)
         name = f"aiedu05-{uuid4().hex}"
         payload = (json.dumps({"source": source, "stdin": stdin}) + "\n").encode("ascii")
         try:
-            result = self._control(*self._create_args(name))
+            result = self._control(*self._create_args(name), **bound)
             if result.returncode:
                 raise SandboxUnavailable("无法启动受限容器。请检查镜像与 Docker 配置。")
-            interrupted, output = self._attach(name, payload, timeout_seconds)
+            duration = timeout_seconds if deadline is None else min(timeout_seconds, deadline-time.monotonic())
+            if duration <= 0:
+                raise ExecutionBudgetExpired
+            interrupted, output = self._attach(name, payload, duration)
             stdout, stderr = (value.decode("utf-8", errors="replace") for value in output)
             if interrupted:
                 return ExecutionResult(interrupted, None, stdout, stderr,
                                        interrupted == "output_limit", 1)
-            state = self._control("inspect", "--format", "{{json .State}}", name)
+            state = self._control("inspect", "--format", "{{json .State}}", name, **bound)
             if state.returncode:
                 raise SandboxUnavailable("无法核对容器结果。")
             data = json.loads(state.stdout)
@@ -139,12 +159,13 @@ class DockerSandbox:
                     pass
             return ExecutionResult(status, exit_code, stdout, stderr, False, 1)
         finally:
+            # Cleanup is mandatory even after the diagnostic budget has elapsed.
             removed = self._control("rm", "--force", name)
             if removed.returncode and b"No such container" not in removed.stderr:
                 raise SandboxUnavailable("容器清理未确认，请检查沙箱运行环境。")
 
     def _attach(
-        self, name: str, payload: bytes, timeout_seconds: int,
+        self, name: str, payload: bytes, timeout_seconds: float,
     ) -> tuple[Literal["timeout", "output_limit"] | None, tuple[bytes, bytes]]:
         # 输入文件只在宿主用于向 Docker CLI 喂 stdin，不挂载进容器。
         with tempfile.TemporaryFile() as source:

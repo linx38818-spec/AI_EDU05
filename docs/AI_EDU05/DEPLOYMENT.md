@@ -2,7 +2,7 @@
 
 ## Local offline workbench
 
-Use Python 3.11 and install the dependencies listed in the [project README](../../README.en.md). Start `python scripts/programming_workbench.py` from the repository root. The process binds to `127.0.0.1:18749` and prints two temporary role tokens. The SQLite demo database is temporary by default. With `--database /path/to/local-demo`, the workbench stores its demo database in that directory.
+Use Python 3.13 for the workbench and install the dependencies listed in the [project README](../../README.en.md). Start `python scripts/programming_workbench.py` from the repository root. The process binds to `127.0.0.1:18749` and prints two temporary role tokens. The SQLite demo database is temporary by default. With `--database /path/to/local-demo`, the workbench stores its demo database in that directory.
 
 The bundled `delivery-demo-double` exercise has two disclosed examples. The demo opens without a model key. The runtime never executes learner submissions directly on the host.
 

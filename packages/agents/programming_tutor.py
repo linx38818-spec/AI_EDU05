@@ -13,7 +13,7 @@ from packages.llm import gateway
 from packages.programming.answer_leakage import guard_feedback
 from packages.programming.assignments import AssignmentResult, Executor, run_tests
 from packages.programming.docker_sandbox import SandboxUnavailable
-from packages.programming.hypothesis import NULLABLE, isolated_variant
+from packages.programming.verification import NULLABLE, prepare, sites, syntax_line, compare
 from packages.programming.question_bank import DEVELOPMENT_ORIGIN, QuestionBank
 from packages.programming.static_analysis import StaticAnalysisInputError, analyze_source
 from packages.programming.static_rules import RuleRegistry
@@ -175,6 +175,17 @@ class ProgrammingTutor(Agent):
             result.reason = "execution_unavailable"
             trace.record("tool_error", tool="docker", phase="original", reason=result.reason)
             return
+        if self.probe_run is not None and observed.status=="syntax_error":
+            before={case.case_id:case.status for case in result.baseline.cases}
+            line=syntax_line(rules,before)
+            if line and set(before)=={c.id for c in cases} and len(result.baseline.cases)==len(cases):
+                trace.move(Stage.HYPOTHESIZE)
+                result.hypothesis_id="syntax"
+                trace.move(Stage.VERIFY)
+                result.status,result.reason,result.edited_line="supported","syntax_observed",line
+                result.verified_hints=PROBE_HINTS
+                trace.record("verification",status=result.status,reason=result.reason,line=line)
+                return
         if (observed.status not in {"ok", "runtime_error"}
                 or not self._comparable(result.baseline)):
             result.reason = "incomplete_baseline"
@@ -202,7 +213,17 @@ class ProgrammingTutor(Agent):
             trace.record("tool_error", tool="run_assignment_tests", phase="isolated_copy",
                          reason=result.reason)
             return
-        self._compare(result)
+        if self.probe_run is None:
+            self._compare(result)
+        else:
+            before,after=({c.case_id:c.status for c in report.cases}
+                          for report in (result.baseline,result.verification))
+            if any([c.case_id for c in report.cases]!=[c.id for c in cases]
+                   for report in (result.baseline,result.verification)):
+                result.reason="incomplete_verification"
+                return
+            result.status,result.reason,result.improvements,result.regressions=compare(
+                before,after,len({c.stdin for c in cases}))
         if result.status == "supported":
             result.verified_hints = hints
         trace.record("verification", status=result.status, reason=result.reason,
@@ -215,7 +236,7 @@ class ProgrammingTutor(Agent):
                 "instruction": "选择一项可在原稿指定行验证的探针。证据不足返回 null。",
                 "task": question.statement, "submission": source, "findings": rules,
                 "case_statuses": [case.status for case in result.baseline.cases],
-                "focus": self.focus,
+                "focus": self.focus, "available_sites": sites(source)[:24],
             }, PROBE_SCHEMA)
             candidate = reply and reply["candidate"]
             trace.record("model_result", status="accepted" if candidate else "unavailable",
@@ -224,7 +245,10 @@ class ProgrammingTutor(Agent):
                 result.reason = "model_candidate_unavailable"
                 return None
             result.hypothesis_id = candidate["probe"]
-            return candidate["line"], isolated_variant(source, candidate), PROBE_HINTS
+            plan=prepare(source,candidate)
+            if plan.source and plan.line!=candidate["line"]:
+                trace.record("candidate_reanchored",from_line=candidate["line"],to_line=plan.line)
+            return plan.line,plan.source,PROBE_HINTS
 
         recipe = question.verification
         if recipe is None:

@@ -1,10 +1,11 @@
 """为编程辅导提供有输入与输出边界的只读静态分析。"""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from packages.agents.review import ReviewFinding, StaticAnalyzer
 from packages.programming.static_rules import RuleRegistry
+from packages.programming.verification import sites
 
 
 MAX_SOURCE_CHARS = 16_384
@@ -33,6 +34,8 @@ class StaticAnalysisResult:
     evidence_count: int
     confidence: None
     truncated: bool
+    # Structural opportunities only, never confirmed defects.
+    probe_sites: list[dict] = field(default_factory=list)
 
 
 def analyze_source(source: str, registry: RuleRegistry | None = None) -> StaticAnalysisResult:
@@ -77,5 +80,6 @@ def analyze_source(source: str, registry: RuleRegistry | None = None) -> StaticA
         diagnostics=diagnostics,
         evidence_count=len(findings),
         confidence=None,
+        probe_sites=sites(source),
         truncated=len(findings) > MAX_DIAGNOSTICS,
     )

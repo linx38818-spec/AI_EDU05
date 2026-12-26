@@ -78,6 +78,9 @@ class Session:
         request = self._request(purpose)
         return await asyncio.to_thread(self.model.json, "tutor_" + purpose, request, schema)
 
+    def _summarize(self, name, content):
+        return summarize(name, content, self.question)
+
     async def _call(self, name, arguments, phase="original"):
         cost = (len(self.question.assignment.cases) if name == "run_assignment_tests"
                 else int(name == "run_python_sandbox"))
@@ -92,7 +95,7 @@ class Session:
             if response.is_error or not isinstance(response.structured_content, dict):
                 row = {"tool": name, "status": "tool_error"}
             else:
-                row = summarize(name, response.structured_content, self.question)
+                row = self._summarize(name, response.structured_content)
         except (RuntimeError, ValueError, OSError, TypeError, KeyError):
             row = {"tool": name, "status": "tool_error"}
         row["phase"] = phase

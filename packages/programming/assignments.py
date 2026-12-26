@@ -2,12 +2,14 @@
 
 import json
 import re
+from time import monotonic
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
 from packages.core.config import ROOT
 from packages.programming.docker_sandbox import MAX_STDIN, ExecutionResult
+from packages.programming.runtime_evidence import runtime_trace
 
 
 @dataclass(frozen=True)
@@ -55,13 +57,34 @@ class JsonAssignmentCatalog:
 
 
 class Executor(Protocol):
-    def run(self, source: str, stdin: str = "", timeout_seconds: int = 3) -> ExecutionResult: ...
+    def run(self, source: str, stdin: str = "", timeout_seconds: int = 3, *,
+            deadline: float | None = None) -> ExecutionResult: ...
 
 
 @dataclass(frozen=True)
 class CaseResult:
     case_id: str
     status: str
+    exception_hint: str | None = None
+    trigger_line: int | None = None
+    runtime_trace: dict[str, str | list[int] | list[str]] | None = None
+
+
+EXCEPTIONS = {"TypeError","ValueError","IndexError","KeyError","ZeroDivisionError","NameError",
+              "AttributeError","UnboundLocalError","RecursionError","OverflowError","AssertionError",
+              "StopIteration","EOFError","SyntaxError","IndentationError","TabError","MemoryError"}
+
+
+def trace_hint(result):
+    """Untrusted stderr is a clue only. Never copy exception text, source lines or test I/O."""
+    if result.status not in ("runtime_error","syntax_error"):
+        return None,None
+    lines = result.stderr.strip().splitlines()
+    kind = lines[-1].split(":",1)[0] if lines else ""
+    if kind not in EXCEPTIONS:
+        return None,None
+    locations = re.findall(r'File "submission[.]py", line ([1-9][0-9]{0,2})\b', result.stderr)
+    return kind, (int(locations[-1]) if locations and int(locations[-1])<=400 else None)
 
 
 @dataclass(frozen=True)
@@ -75,13 +98,29 @@ class AssignmentResult:
     confidence: None = None
 
 
-def run_tests(executor: Executor, assignment: Assignment, source: str) -> AssignmentResult:
+def run_tests(executor: Executor, assignment: Assignment, source: str, *,
+              include_runtime_trace: bool = False, budget_ms: int | None = None) -> AssignmentResult:
+    if budget_ms is not None and (type(budget_ms) is not int or not 250 <= budget_ms <= 4000):
+        raise ValueError("复验时间额度须在 250 至 4000 毫秒内。")
+    finish = None if budget_ms is None else monotonic() + budget_ms / 1000
     cases = []
+    stopped = False
     for case in assignment.cases:
-        result = executor.run(source, case.stdin)
+        if finish is not None and (stopped or finish - monotonic() < .18):
+            cases.append(CaseResult(case.id,"not_run_budget"))
+            continue
+        if finish is None:
+            result = executor.run(source, case.stdin)
+        else:
+            case_finish = min(finish, monotonic()+1.55)
+            result = executor.run(source,case.stdin,deadline=case_finish)
         status = result.status
+        if finish is not None and status in {"timeout","memory_limit","output_limit","budget_exhausted"}:
+            stopped = True
         if status == "ok":
             status = "passed" if result.stdout == case.stdout else "assertion_failed"
-        cases.append(CaseResult(case.id, status))
+        trace = runtime_trace(result.stderr,source) if include_runtime_trace and status=="runtime_error" else None
+        cases.append(CaseResult(case.id, status, *trace_hint(result), runtime_trace=trace))
     passed = sum(case.status == "passed" for case in cases)
-    return AssignmentResult(assignment.id, assignment.origin, passed, len(cases), cases, len(cases))
+    observed = sum(case.status!="not_run_budget" for case in cases)
+    return AssignmentResult(assignment.id, assignment.origin, passed, len(cases), cases, observed)

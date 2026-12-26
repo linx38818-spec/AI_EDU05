@@ -216,7 +216,7 @@ def experiment_stamp(args, inputs, vault, induction):
     engine=sandbox._control("version","--format","{{.Server.Version}}")
     if engine.returncode or not engine.stdout.strip():
         raise ValueError("读取专用 Docker 引擎版本失败")
-    return {"mode":args.mode,"repeats":args.repeats,"input_sha256":inputs_hash,
+    return {"mode":args.mode,"verifier":getattr(args,"verifier","legacy"),"repeats":args.repeats,"input_sha256":inputs_hash,
             "ledger":str(args.ledger) if args.mode in PAID_MODES else None,
             "official_model":VERSION if args.mode in PAID_MODES else None,
             "approval_sha256":sha_bytes(args.approval.read_bytes()) if args.approval else None,
@@ -239,7 +239,8 @@ def classify_diagnosis(row, grade):
     verified=prediction is not None
     line=verified and prediction["line"] in expected["lines"]
     coarse=COARSE.get(prediction["error_type"],prediction["error_type"]) if verified else None
-    row["verdicts"]={"verified":verified,"location_match":line,"category_match":coarse==expected["kind"],
+    first=(row.get("candidates") or [{}])[0]
+    row["verdicts"]={"candidate_location":first.get("line") in expected["lines"],"verified":verified,"location_match":line,"category_match":coarse==expected["kind"],
                      "strict_match":line and coarse==expected["kind"],
                      "knowledge_match":row["knowledge_prediction"] in expected["knowledge"],
                      "knowledge_primary_match":row["knowledge_prediction"]==expected["knowledge"][0]}
@@ -261,9 +262,14 @@ def summarize_runs(rows, replay=False, paid=False):
     tokens_out=sum(r["out"] for r in rows)
     diag=[r for r in rows if r["kind"]=="diagnosis"]
     found=sum(r["verdicts"]["verified"] for r in diag)
+    complete_hits=sum(not r["incomplete"] and r["verdicts"]["location_match"] for r in diag)
+    complete_verified=sum(not r["incomplete"] and r["verdicts"]["verified"] for r in diag)
     return {"runs":trials,"samples":len(per_case),"failed_or_unresolved":sum(bool(r["failures"]) for r in rows),
             "incomplete":sum(r["incomplete"] for r in rows),
-            "diagnosis":{"location":[sum(r["verdicts"]["location_match"] for r in diag),len(diag)],
+            "diagnosis":{"completed_supported_location":[complete_hits,len(diag)],
+                         "completed_verified":[complete_verified,len(diag)],
+                         "candidate_location":[sum(r["verdicts"].get("candidate_location",False) for r in diag),len(diag)],
+                         "location":[sum(r["verdicts"]["location_match"] for r in diag),len(diag)],
                          "category":[sum(r["verdicts"].get("category_match",False) for r in diag),len(diag)],
                          "knowledge":[sum(r["verdicts"]["knowledge_match"] for r in diag),len(diag)],
                          "knowledge_primary":[sum(r["verdicts"].get("knowledge_primary_match",False) for r in diag),len(diag)],
@@ -473,10 +479,16 @@ def verify_blind(output, labels, destination):
 
 
 async def experiment(args,output,inputs,vault,induction,partition,model,budget):
+    verifier=getattr(args,"verifier","legacy")
+    runner=run_turn
+    if verifier!="legacy":
+        from functools import partial
+        from ..verified_session import run_verified
+        runner=partial(run_verified,legacy=verifier=="matched-legacy")
     previous={}
     if args.mode=="replay":
         replay=json.loads(args.replay.read_text())
-        if replay["configuration"]["mode"]!="mock" or replay["configuration"]["partition"]!=partition:
+        if replay["configuration"].get("verifier","legacy")!=verifier or replay["configuration"]["mode"]!="mock" or replay["configuration"]["partition"]!=partition:
             raise ValueError("重放仅接受同分区的 Mock 响应档")
         previous={(r["group"],r["scenario"],r["repeat"],i):t["mock_responses"]
                   for r in replay["runs"] for i,t in enumerate(r["turns"])}
@@ -512,7 +524,7 @@ async def experiment(args,output,inputs,vault,induction,partition,model,budget):
                                 for index in range(max(len(messages),1)):
                                     chosen=ReplayClient(previous[group,scenario,repeat,index]) if previous else model
                                     with audit_turn(run_id,group,scenario,repeat,index+1):
-                                        turn=await run_turn(group,questions[case],client,chosen,budget,student,
+                                        turn=await runner(group,questions[case],client,chosen,budget,student,
                                                             messages[:index+1],history)
                                     history.append(turn["feedback"])
                                     turns.append(turn)
@@ -559,7 +571,7 @@ async def experiment(args,output,inputs,vault,induction,partition,model,budget):
     summary={kind:{g:summarize_runs([r for r in rows if r["group"]==g and r["kind"]==kind],
                                      replay=args.mode=="replay",paid=args.mode in PAID_MODES) for g in GROUPS}
              for kind in ("diagnosis","induction")}
-    write_json(output/"result.pending.json",{"configuration":{"mode":args.mode,"partition":partition,"repeat":args.repeats,
+    write_json(output/"result.pending.json",{"configuration":{"verifier":verifier,"mode":args.mode,"partition":partition,"repeat":args.repeats,
                "model":"deepseek-flash" if args.mode in PAID_MODES else "programming-mock-v5",
                "model_snapshot":budget.settings.version if budget.settings else "fixed-development-v1",
                "provider_fingerprint":budget.fingerprint,"temperature":0,"thinking":"disabled" if budget.settings else None,
@@ -600,6 +612,7 @@ def main():
     budget.add_argument("--repeats",type=int,default=2)
     run=choices.add_parser("run")
     run.add_argument("--mode",choices=("mock","replay","smoke-real","real"),default="mock")
+    run.add_argument("--verifier",choices=("legacy","matched-legacy","r02"),default="legacy")
     run.add_argument("--out",type=Path,required=True)
     run.add_argument("--full",type=Path)
     run.add_argument("--repeats",type=int,default=2,choices=range(1,6))
@@ -624,6 +637,8 @@ def main():
         scorer=verify_blind if args.command=="score-leakage" else score_diagnosis
         scorer(args.run_dir,args.review,args.out)
         return
+    if args.verifier!="legacy" and (args.mode in PAID_MODES or args.full):
+        parser.error("R02 在方案、独立留出集和外发预算获批前只接受离线开发数据")
     if args.replay is None and args.mode=="replay" or args.full and args.skip_checks:
         parser.error("重放需要 Mock 档；全量实验必须先复验六工具与 24 项隔离")
     if args.mode=="real" and (not args.full or not args.approval or args.repeats!=2):
