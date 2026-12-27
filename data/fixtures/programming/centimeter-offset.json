@@ -1,0 +1,38 @@
+{
+  "id": "centimeter-offset",
+  "origin": "synthetic_development",
+  "title": "计算温室标尺新读数",
+  "statement": "读初始标尺值和带符号偏移量，输出新读数。",
+  "input_spec": "初始值 偏移量",
+  "output_spec": "一个整数",
+  "knowledge_points": [
+    "PY-01-02"
+  ],
+  "reference": "base, offset = map(int, input().split())\nprint(base + offset)\n",
+  "incorrect": "base, offset = map(int, input().split())\nprint(base - offset)\n",
+  "error_type": "logic",
+  "root_cause": "把带符号偏移量做了减法。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "50 7\n",
+      "stdout": "57\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "0 -1\n",
+      "stdout": "-1\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "初始值加上偏移量",
+      "输出"
+    ]
+  ]
+}

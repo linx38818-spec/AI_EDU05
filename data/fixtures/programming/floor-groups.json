@@ -1,0 +1,55 @@
+{
+  "id": "floor-groups",
+  "origin": "synthetic_development",
+  "title": "可分出的整组数",
+  "statement": "每组十个单位。读一个非负总量，输出能分出的整组数。",
+  "input_spec": "一个非负整数",
+  "output_spec": "一个整数",
+  "knowledge_points": [
+    "PY-01-02"
+  ],
+  "reference": "n = int(input())\nprint(n // 10)\n",
+  "incorrect": "n = int(input())\nprint(n / 10)\n",
+  "error_type": "logic",
+  "root_cause": "使用普通除法导致小数或浮点输出。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "34\n",
+      "stdout": "3\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "9\n",
+      "stdout": "0\n"
+    }
+  ],
+  "verification": {
+    "id": "division_output_type",
+    "line": 2,
+    "before": "print(n / 10)",
+    "after": "print(n // 10)",
+    "requires_rule": "P901",
+    "hints": [
+      "不足十个时，输出代表组数还是比例？",
+      "核对运算符返回的数值类型。",
+      "以七个物品装十个一盒为例，试着区分整盒数和装满比例。"
+    ],
+    "diagnosis_type": "logic"
+  },
+  "solution_cues": [
+    [
+      "使用整除",
+      "除以10"
+    ],
+    [
+      "输出",
+      "n//10"
+    ]
+  ]
+}

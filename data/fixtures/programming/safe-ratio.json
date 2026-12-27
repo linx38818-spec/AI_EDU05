@@ -1,0 +1,38 @@
+{
+  "id": "safe-ratio",
+  "origin": "synthetic_development",
+  "title": "除法失败提示",
+  "statement": "读两个整数，输出 a 对 b 的整除商。除数为零时输出 undefined。",
+  "input_spec": "a b",
+  "output_spec": "一个整数或 undefined",
+  "knowledge_points": [
+    "PY-03-05"
+  ],
+  "reference": "a, b = map(int, input().split())\ntry:\n    print(a // b)\nexcept ZeroDivisionError:\n    print('undefined')\n",
+  "incorrect": "a, b = map(int, input().split())\ntry:\n    print(a // b)\nexcept ValueError:\n    print('undefined')\n",
+  "error_type": "runtime",
+  "root_cause": "没有捕获除零产生的异常。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "9 2\n",
+      "stdout": "4\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "9 0\n",
+      "stdout": "undefined\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "捕获zerodivisionerror",
+      "输出undefined"
+    ]
+  ]
+}

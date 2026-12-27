@@ -24,19 +24,48 @@
 ```sh
 python3.13 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r apps/api/requirements-programming.txt -r experiments/ai_edu05/requirements.txt pytest
+python -m pip install -r requirements-test.txt
 python scripts/programming_workbench.py
 ```
 
-打开 [本地工作台](http://127.0.0.1:18749/)，使用终端生成的学生演示令牌，选择「演示题：计算整数的两倍」。教师使用单独的令牌访问教师回放。该题及其两个用例随代码公开。配置 Docker 后可运行动态验证。
+打开 [本地工作台](http://127.0.0.1:18749/)，使用终端生成的学生演示令牌，选择「从 1 累加到 n」并提交页面预置的错误代码。教师使用单独令牌访问回放。服务绑定本机地址，默认使用临时数据库。按 Ctrl+C 退出。启用 Docker 后，回放可以显示实际的动态测试和隔离副本验证。
+
+## 自动化验收
+
+在仓库根目录运行以下命令。安装依赖后，测试默认使用虚构输入，无需 DeepSeek 密钥。
 
 ```sh
-python -m pytest -q tests/test_programming_formal_execution.py tests/test_programming_static_analysis.py
-python -m apps.mcp.server
+python -m unittest discover -s tests -t tests -v
+python -m pytest -ra
+python -m pytest -q tests/test_programming_execution.py tests/test_programming_r02_docker.py tests/test_programming_stage07.py
 ```
 
-MCP 的 stdio 服务由客户端启动。详细步骤见[安装、启动与部署](docs/AI_EDU05/DEPLOYMENT.md)、[工程验证报告](docs/AI_EDU05/GITHUB_ENGINEERING_VERIFICATION.md)和[正式实验协议](docs/AI_EDU05/AI_EDU05_FORMAL_EXPERIMENT_PROTOCOL.md)。
+`unittest` 收集 `TestCase` 测试。`pytest` 还会收集使用 pytest fixture 的函数测试。全量运行时，启用真实 Docker 测试需按[部署说明](docs/AI_EDU05/DEPLOYMENT.md)设置专用引擎、镜像和 `AIEDU05_RUN_DOCKER_TESTS=1`。可选的本机 HTTP 结构化传输测试使用 `AIEDU05_RUN_LOOPBACK=1`。前端逻辑用例需要 Node.js。测试中的其他回环服务需能绑定本机端口。[具体跳过原因与实测结果](docs/AI_EDU05/GITHUB_ENGINEERING_VERIFICATION.md)
 
-## 交付版本
+## MCP 工具与答辩扩展
 
-答辩工程基线为本机研究提交 `c945ce098d58f080cc18674a1c0f62a78996f7d4`。本仓沿用既有提交历史，选入该基线的验证器、运行时证据和工作台相关源码，配套提供虚构演示练习。正式实验数据、人工标签及模型原始记录由研究工作区受控保管。[版本范围](RELEASE_STATUS.md) · [上游与第三方署名](NOTICE.md)
+标准 MCP stdio 客户端可通过 `python -m apps.mcp.server` 启动服务。
+
+| 工具 | 作用 |
+| --- | --- |
+| `analyze_python_code` | 用 AST 分析 Python 源码 |
+| `run_python_sandbox` | 在受限 Docker 中执行 |
+| `run_assignment_tests` | 执行作业用例并返回判定 |
+| `query_student_state` | 按权限读取学生状态 |
+| `query_error_patterns` | 查询 AST 规则和已复核的错误模式 |
+| `search_course_materials` | 检索已选课程笔记并返回出处 |
+
+```sh
+python -m experiments.ai_edu05.stage11.defense_tool
+python -m pytest -q tests/test_programming_data_and_rules.py -k old_client
+```
+
+第一条命令验证工具从 6 个变为 7 个并调用新工具。第二条验证 P901 错误模式可由原有客户端发现。[安装、Docker 与 DeepSeek 配置](docs/AI_EDU05/DEPLOYMENT.md)
+
+## 交付版本与测试数据
+
+- 答辩及 R02 工程基线为本机研究提交 `c945ce098d58f080cc18674a1c0f62a78996f7d4`。
+- 公开交付的确切提交由 [`ai-edu05-final-c945ce0` 标签](https://github.com/linx38818-spec/AI_EDU05/releases/tag/ai-edu05-final-c945ce0) 指定。在本机可执行 `git rev-parse 'ai-edu05-final-c945ce0^{commit}'` 读取完整 SHA。
+- 公开课程、试卷、20 道编程题和护栏样例用于功能验证。考试题面、测试数据和标签属于公开合成夹具。R02 原始数据、隐藏用例、评审记录和模型原始请求由研究工作区受控保管。
+
+查看[逐项版本说明](RELEASE_STATUS.md)、[上游与第三方署名](NOTICE.md)和[正式实验协议](docs/AI_EDU05/AI_EDU05_FORMAL_EXPERIMENT_PROTOCOL.md)。

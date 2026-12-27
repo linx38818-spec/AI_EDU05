@@ -1,0 +1,65 @@
+{
+  "id": "sum-inclusive",
+  "origin": "synthetic_development",
+  "title": "从 1 累加到 n",
+  "statement": "读一个非负整数 n，输出 1 到 n（含 n）的和。",
+  "input_spec": "一个整数",
+  "output_spec": "一个整数",
+  "knowledge_points": [
+    "PY-01-03"
+  ],
+  "reference": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)\n",
+  "incorrect": "n = int(input())\ntotal = 0\nfor i in range(1, n):\n    total += i\nprint(total)\n",
+  "error_type": "boundary",
+  "root_cause": "循环漏计最后一项。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "5\n",
+      "stdout": "15\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "1\n",
+      "stdout": "1\n"
+    },
+    {
+      "id": "extra",
+      "stdin": "0\n",
+      "stdout": "0\n"
+    }
+  ],
+  "verification": {
+    "id": "range_upper_bound",
+    "line": 3,
+    "before": "for i in range(1, n):",
+    "after": "for i in range(1, n + 1):",
+    "requires_rule": null,
+    "hints": [
+      "当 n 为 1 时，循环会实际访问哪个整数？",
+      "核对循环上界是否会被访问，特别留意题目是否要求计入最后一项。",
+      "类似地，逐个登记编号 2 至 4 时，先写出预期访问的三个编号，再手动追踪循环。"
+    ],
+    "diagnosis_type": "boundary"
+  },
+  "solution_cues": [
+    [
+      "上界设为",
+      "n+1"
+    ],
+    [
+      "遍历",
+      "从1到n",
+      "累加"
+    ],
+    [
+      "停止值比输入多一格",
+      "计数器值加在一起"
+    ]
+  ]
+}

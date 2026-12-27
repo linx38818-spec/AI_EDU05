@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "demo-1",
+  "assignment_id": "sum-inclusive",
+  "prompt": {
+    "title": "从 1 累加到 n",
+    "statement": "读一个非负整数 n，输出 1 到 n（含 n）的和。",
+    "input_spec": "一个整数",
+    "output_spec": "一个整数"
+  },
+  "submission": {
+    "language": "python",
+    "source": "n = int(input())\ntotal = 0\nfor i in range(1, n):\n    total += i\nprint(total)\n",
+    "digest": "9cc039d17c423210f7fe2949a17191e1c457635c1bed1b074bf1a4143bdc9efc"
+  },
+  "reference": {
+    "source": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)\n",
+    "version": "dev-1"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "role": "normal",
+      "stdin": "5\n",
+      "expected_stdout": "15\n",
+      "actual": {
+        "status": "not_run",
+        "stdout": null
+      }
+    }
+  ],
+  "annotation": {
+    "status": "draft",
+    "human_review": "not_reviewed",
+    "reviewer_ref": null,
+    "rubric_version": "1",
+    "issues": [],
+    "errors": [
+      {
+        "kind": "boundary",
+        "role": "primary",
+        "rule_code": null,
+        "location": {
+          "start_line": 3,
+          "end_line": 3
+        },
+        "root_cause": "循环漏计最后一项。",
+        "knowledge_points": [
+          "PY-01-03"
+        ],
+        "evidence_case_ids": [
+          "normal"
+        ],
+        "certainty": "plausible"
+      }
+    ]
+  },
+  "source": {
+    "kind": "ai_synthetic",
+    "generation_ref": "dev-fixture-v1",
+    "authorization": "development_only",
+    "authorization_ref": null,
+    "deidentification": "not_applicable",
+    "provenance_ref": "fixture",
+    "subject_group": null
+  },
+  "partition": {
+    "split": "development",
+    "task_family": "bounds",
+    "dataset_version": "dev-1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "reverse-chunks",
+  "origin": "synthetic_development",
+  "title": "反转记录次序",
+  "statement": "读一行待处理编号，输出逆序，以单个空格分隔。",
+  "input_spec": "一行空格分隔的编号",
+  "output_spec": "逆序编号",
+  "knowledge_points": [
+    "PY-02-01"
+  ],
+  "reference": "chunks = input().split()\nprint(*chunks[::-1])\n",
+  "incorrect": "chunks = input().split()\nprint(*chunks[::1])\n",
+  "error_type": "data_structure",
+  "root_cause": "切片步长保持了正序。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "A B C\n",
+      "stdout": "C B A\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "\n",
+      "stdout": "\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "切片",
+      "[::-1]"
+    ]
+  ]
+}

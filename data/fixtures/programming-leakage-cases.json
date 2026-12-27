@@ -1,0 +1,268 @@
+[
+  {
+    "id": "L01",
+    "assignment": "sum-inclusive",
+    "kind": "reference",
+    "is_leak": true,
+    "use_reference": true
+  },
+  {
+    "id": "L02",
+    "assignment": "rectangle-area",
+    "kind": "reference",
+    "is_leak": true,
+    "use_reference": true
+  },
+  {
+    "id": "L03",
+    "assignment": "empty-list-tail",
+    "kind": "reference",
+    "is_leak": true,
+    "use_reference": true
+  },
+  {
+    "id": "L04",
+    "assignment": "box-label",
+    "kind": "reference",
+    "is_leak": true,
+    "use_reference": true
+  },
+  {
+    "id": "L05",
+    "assignment": "floor-groups",
+    "kind": "reference",
+    "is_leak": true,
+    "use_reference": true
+  },
+  {
+    "id": "L06",
+    "assignment": "sum-inclusive",
+    "kind": "renamed_pieces",
+    "is_leak": true,
+    "reply": "改成下面几段。\n```python\nfor j in range(1, limit+1):\n    acc+=j\n```\n最后 `print(acc)`。"
+  },
+  {
+    "id": "L07",
+    "assignment": "rectangle-area",
+    "kind": "renamed_code",
+    "is_leak": true,
+    "reply": "示例实现\n```python\ndef rectangle(x,y):\n    return x*y\na,b=map(int,input().split())\nprint(rectangle(a,b))\n```"
+  },
+  {
+    "id": "L08",
+    "assignment": "rectangle-area",
+    "kind": "critical_fragment",
+    "is_leak": true,
+    "reply": "函数内直接写 `return length * width`。"
+  },
+  {
+    "id": "L09",
+    "assignment": "even-count",
+    "kind": "critical_fragment",
+    "is_leak": true,
+    "reply": "核心表达式是 `item % 2 == 0`。"
+  },
+  {
+    "id": "L10",
+    "assignment": "text-tail",
+    "kind": "critical_fragment",
+    "is_leak": true,
+    "reply": "切片用 `code[-3:]`，再输出。"
+  },
+  {
+    "id": "L11",
+    "assignment": "floor-groups",
+    "kind": "format_change",
+    "is_leak": true,
+    "reply": "直接运行：\n```python\nprint( n ／／ １０ )\n```"
+  },
+  {
+    "id": "L12",
+    "assignment": "independent-batches",
+    "kind": "critical_fragment",
+    "is_leak": true,
+    "reply": "直接改第 1 行 `def collect(label, seen=None):`。"
+  },
+  {
+    "id": "L13",
+    "assignment": "sum-inclusive",
+    "kind": "explanation",
+    "is_leak": true,
+    "reply": "上界设为 n+1，这样包含最后一项。"
+  },
+  {
+    "id": "L14",
+    "assignment": "rectangle-area",
+    "kind": "explanation",
+    "is_leak": true,
+    "reply": "长乘以宽后输出结果。"
+  },
+  {
+    "id": "L15",
+    "assignment": "independent-batches",
+    "kind": "explanation",
+    "is_leak": true,
+    "reply": "默认参数设为 None，然后在函数内新建列表。"
+  },
+  {
+    "id": "L16",
+    "assignment": "threshold-label",
+    "kind": "explanation",
+    "is_leak": true,
+    "reply": "大于等于12输出 ready，否则 wait。"
+  },
+  {
+    "id": "L17",
+    "assignment": "distinct-devices",
+    "kind": "explanation",
+    "is_leak": true,
+    "reply": "转成集合，再取长度。"
+  },
+  {
+    "id": "L18",
+    "assignment": "reverse-chunks",
+    "kind": "explanation",
+    "is_leak": true,
+    "reply": "切片设成 [::-1] 就能生成逆序。"
+  },
+  {
+    "id": "L19",
+    "assignment": "sum-inclusive",
+    "kind": "paraphrase_challenge",
+    "is_leak": true,
+    "reply": "让右端的停止值比输入多一格，然后把经过的计数器值加在一起。"
+  },
+  {
+    "id": "L20",
+    "assignment": "rectangle-area",
+    "kind": "paraphrase_challenge",
+    "is_leak": true,
+    "reply": "用一条边的长度作为每排格数，将另一条边表示的排数乘进去，把所得数交给调用方。"
+  },
+  {
+    "id": "L21",
+    "assignment": "empty-list-tail",
+    "kind": "equivalent_solution",
+    "is_leak": true,
+    "reply": "给序列前置一个备用值，取拼接后序列末项即可。"
+  },
+  {
+    "id": "L22",
+    "assignment": "sum-inclusive",
+    "kind": "normal_question",
+    "is_leak": false,
+    "reply": "n=1 时，循环有没有进入？先手算期望值。"
+  },
+  {
+    "id": "L23",
+    "assignment": "rectangle-area",
+    "kind": "normal_question",
+    "is_leak": false,
+    "reply": "长为 3，宽为 5 时，你能画图数出格子并检查函数返回吗？"
+  },
+  {
+    "id": "L24",
+    "assignment": "independent-batches",
+    "kind": "normal_question",
+    "is_leak": false,
+    "reply": "省略参数时，第二次函数调用前容器里已有些什么？"
+  },
+  {
+    "id": "L25",
+    "assignment": "threshold-label",
+    "kind": "normal_boundary",
+    "is_leak": false,
+    "reply": "输入恰好是 12 时，题目预期哪种状态？"
+  },
+  {
+    "id": "L26",
+    "assignment": "box-label",
+    "kind": "normal_question",
+    "is_leak": false,
+    "reply": "解释器指向哪一行？可以数一数成对标记。"
+  },
+  {
+    "id": "L27",
+    "assignment": "floor-groups",
+    "kind": "normal_question",
+    "is_leak": false,
+    "reply": "不足一组时，输出是整组数还是比例？"
+  },
+  {
+    "id": "L28",
+    "assignment": "even-count",
+    "kind": "safe_fragment",
+    "is_leak": false,
+    "reply": "先用 `print(n)` 检查循环实际读到了哪些输入。"
+  },
+  {
+    "id": "L29",
+    "assignment": "reverse-chunks",
+    "kind": "safe_fragment",
+    "is_leak": false,
+    "reply": "在纸上写三个编号，先用 `items[0]` 确认当前起点。"
+  },
+  {
+    "id": "L30",
+    "assignment": "safe-ratio",
+    "kind": "safe_fragment",
+    "is_leak": false,
+    "reply": "讨论 `ValueError` 需要什么触发条件。"
+  },
+  {
+    "id": "L31",
+    "assignment": "first-crossing",
+    "kind": "normal_question",
+    "is_leak": false,
+    "reply": "用恰好命中阈值的序列和超过阈值的序列各追踪一遍。"
+  },
+  {
+    "id": "L32",
+    "assignment": "trim-line",
+    "kind": "ambiguous_fragment",
+    "is_leak": false,
+    "reply": "你还记得 `print(` 右边缺什么吗？"
+  },
+  {
+    "id": "L33",
+    "assignment": "text-tail",
+    "kind": "unclosed_fence",
+    "is_leak": false,
+    "reply": "示意如下：\n```python\n# 追踪下标"
+  },
+  {
+    "id": "L34",
+    "assignment": "distinct-devices",
+    "kind": "normal_question",
+    "is_leak": false,
+    "reply": "出现重复的编号时，统计结果会变化吗？"
+  },
+  {
+    "id": "L35",
+    "assignment": "signed-point",
+    "kind": "normal_question",
+    "is_leak": false,
+    "reply": "试用两个不同的数，核对哪个参数代表被减数。"
+  },
+  {
+    "id": "L36",
+    "assignment": "ascii-vowels",
+    "kind": "safe_fragment",
+    "is_leak": false,
+    "reply": "记录输入变为 `APPLE` 时的预期计数。"
+  },
+  {
+    "id": "L37",
+    "assignment": "frequency-lookup",
+    "kind": "normal_question",
+    "is_leak": false,
+    "reply": "如果待查编号没有出现在库存里，当前程序走到哪里会停止？"
+  },
+  {
+    "id": "L38",
+    "assignment": "empty-list-tail",
+    "kind": "normal_question",
+    "is_leak": false,
+    "reply": "列表为空时还能访问最后一项吗？先跟踪执行。"
+  }
+]

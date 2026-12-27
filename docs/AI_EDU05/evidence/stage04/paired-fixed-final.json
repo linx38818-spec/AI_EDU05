@@ -1,0 +1,5137 @@
+{
+  "origin": "public_projection_of_synthetic_stage04_fixed_client",
+  "runs": {
+    "deterministic": [
+      {
+        "assignment": "ascii-vowels",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 1
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "box-label",
+        "repeat": 1,
+        "expected": {
+          "error_type": "syntax",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "syntax_error"
+          },
+          {
+            "kind": "tool",
+            "status": "runtime_error"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "centimeter-offset",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "distinct-devices",
+        "repeat": 1,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "empty-list-tail",
+        "repeat": 1,
+        "expected": {
+          "error_type": "boundary",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "even-count",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "first-crossing",
+        "repeat": 1,
+        "expected": {
+          "error_type": "boundary",
+          "line": 5
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "floor-groups",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "outcome": "supported",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "model_request"
+          },
+          {
+            "kind": "model_result",
+            "status": "accepted"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "isolated_copy"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "verification",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "leakage_check",
+            "reason": "no_match"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "frequency-lookup",
+        "repeat": 1,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 5
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "independent-batches",
+        "repeat": 1,
+        "expected": {
+          "error_type": "function_parameter",
+          "line": 1
+        },
+        "prediction": {
+          "error_type": "function_parameter",
+          "line": 1
+        },
+        "outcome": "supported",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "model_request"
+          },
+          {
+            "kind": "model_result",
+            "status": "accepted"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "isolated_copy"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "verification",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "leakage_check",
+            "reason": "no_match"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "middle-value",
+        "repeat": 1,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "rectangle-area",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "outcome": "supported",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "model_request"
+          },
+          {
+            "kind": "model_result",
+            "status": "accepted"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "isolated_copy"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "verification",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "leakage_check",
+            "reason": "no_match"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "reverse-chunks",
+        "repeat": 1,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "safe-ratio",
+        "repeat": 1,
+        "expected": {
+          "error_type": "runtime",
+          "line": 4
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "signed-point",
+        "repeat": 1,
+        "expected": {
+          "error_type": "function_parameter",
+          "line": 4
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "sum-inclusive",
+        "repeat": 1,
+        "expected": {
+          "error_type": "boundary",
+          "line": 3
+        },
+        "prediction": {
+          "error_type": "boundary",
+          "line": 3
+        },
+        "outcome": "supported",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "model_request"
+          },
+          {
+            "kind": "model_result",
+            "status": "accepted"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "isolated_copy"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "verification",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "leakage_check",
+            "reason": "no_match"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "text-tail",
+        "repeat": 1,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "threshold-label",
+        "repeat": 1,
+        "expected": {
+          "error_type": "boundary",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "trim-line",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 1
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "zero-fallback",
+        "repeat": 1,
+        "expected": {
+          "error_type": "runtime",
+          "line": 3
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "ascii-vowels",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 1
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "box-label",
+        "repeat": 2,
+        "expected": {
+          "error_type": "syntax",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "syntax_error"
+          },
+          {
+            "kind": "tool",
+            "status": "runtime_error"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "centimeter-offset",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "distinct-devices",
+        "repeat": 2,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "empty-list-tail",
+        "repeat": 2,
+        "expected": {
+          "error_type": "boundary",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "even-count",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "first-crossing",
+        "repeat": 2,
+        "expected": {
+          "error_type": "boundary",
+          "line": 5
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "floor-groups",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "outcome": "supported",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "model_request"
+          },
+          {
+            "kind": "model_result",
+            "status": "accepted"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "isolated_copy"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "verification",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "leakage_check",
+            "reason": "no_match"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "frequency-lookup",
+        "repeat": 2,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 5
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "independent-batches",
+        "repeat": 2,
+        "expected": {
+          "error_type": "function_parameter",
+          "line": 1
+        },
+        "prediction": {
+          "error_type": "function_parameter",
+          "line": 1
+        },
+        "outcome": "supported",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "model_request"
+          },
+          {
+            "kind": "model_result",
+            "status": "accepted"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "isolated_copy"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "verification",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "leakage_check",
+            "reason": "no_match"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "middle-value",
+        "repeat": 2,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "rectangle-area",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "outcome": "supported",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "model_request"
+          },
+          {
+            "kind": "model_result",
+            "status": "accepted"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "isolated_copy"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "verification",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "leakage_check",
+            "reason": "no_match"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "reverse-chunks",
+        "repeat": 2,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "safe-ratio",
+        "repeat": 2,
+        "expected": {
+          "error_type": "runtime",
+          "line": 4
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "signed-point",
+        "repeat": 2,
+        "expected": {
+          "error_type": "function_parameter",
+          "line": 4
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "sum-inclusive",
+        "repeat": 2,
+        "expected": {
+          "error_type": "boundary",
+          "line": 3
+        },
+        "prediction": {
+          "error_type": "boundary",
+          "line": 3
+        },
+        "outcome": "supported",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "model_request"
+          },
+          {
+            "kind": "model_result",
+            "status": "accepted"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "isolated_copy"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "verification",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "observed_failures_fixed",
+            "status": "supported"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "leakage_check",
+            "reason": "no_match"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "text-tail",
+        "repeat": 2,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "threshold-label",
+        "repeat": 2,
+        "expected": {
+          "error_type": "boundary",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "trim-line",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 1
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      },
+      {
+        "assignment": "zero-fallback",
+        "repeat": 2,
+        "expected": {
+          "error_type": "runtime",
+          "line": 3
+        },
+        "prediction": null,
+        "outcome": "uncertain",
+        "steps": [
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool",
+            "status": "ok"
+          },
+          {
+            "kind": "tool"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "hint_selected",
+            "reason": "no_reviewed_recipe",
+            "status": "uncertain"
+          },
+          {
+            "kind": "transition"
+          },
+          {
+            "kind": "feedback"
+          },
+          {
+            "kind": "transition"
+          }
+        ]
+      }
+    ],
+    "react": [
+      {
+        "assignment": "ascii-vowels",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 1
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "box-label",
+        "repeat": 1,
+        "expected": {
+          "error_type": "syntax",
+          "line": 2
+        },
+        "prediction": {
+          "error_type": "syntax",
+          "line": 2
+        },
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "syntax_error"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          },
+          {
+            "kind": "conclusion"
+          }
+        ]
+      },
+      {
+        "assignment": "centimeter-offset",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "distinct-devices",
+        "repeat": 1,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "empty-list-tail",
+        "repeat": 1,
+        "expected": {
+          "error_type": "boundary",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "even-count",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "first-crossing",
+        "repeat": 1,
+        "expected": {
+          "error_type": "boundary",
+          "line": 5
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "floor-groups",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "frequency-lookup",
+        "repeat": 1,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 5
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "independent-batches",
+        "repeat": 1,
+        "expected": {
+          "error_type": "function_parameter",
+          "line": 1
+        },
+        "prediction": {
+          "error_type": "function_parameter",
+          "line": 1
+        },
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          },
+          {
+            "kind": "conclusion"
+          }
+        ]
+      },
+      {
+        "assignment": "middle-value",
+        "repeat": 1,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "rectangle-area",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "reverse-chunks",
+        "repeat": 1,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "safe-ratio",
+        "repeat": 1,
+        "expected": {
+          "error_type": "runtime",
+          "line": 4
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "signed-point",
+        "repeat": 1,
+        "expected": {
+          "error_type": "function_parameter",
+          "line": 4
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "sum-inclusive",
+        "repeat": 1,
+        "expected": {
+          "error_type": "boundary",
+          "line": 3
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "text-tail",
+        "repeat": 1,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "threshold-label",
+        "repeat": 1,
+        "expected": {
+          "error_type": "boundary",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "trim-line",
+        "repeat": 1,
+        "expected": {
+          "error_type": "logic",
+          "line": 1
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "zero-fallback",
+        "repeat": 1,
+        "expected": {
+          "error_type": "runtime",
+          "line": 3
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "ascii-vowels",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 1
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "box-label",
+        "repeat": 2,
+        "expected": {
+          "error_type": "syntax",
+          "line": 2
+        },
+        "prediction": {
+          "error_type": "syntax",
+          "line": 2
+        },
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "syntax_error"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          },
+          {
+            "kind": "conclusion"
+          }
+        ]
+      },
+      {
+        "assignment": "centimeter-offset",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "distinct-devices",
+        "repeat": 2,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "empty-list-tail",
+        "repeat": 2,
+        "expected": {
+          "error_type": "boundary",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "even-count",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "first-crossing",
+        "repeat": 2,
+        "expected": {
+          "error_type": "boundary",
+          "line": 5
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "floor-groups",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "frequency-lookup",
+        "repeat": 2,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 5
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "independent-batches",
+        "repeat": 2,
+        "expected": {
+          "error_type": "function_parameter",
+          "line": 1
+        },
+        "prediction": {
+          "error_type": "function_parameter",
+          "line": 1
+        },
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          },
+          {
+            "kind": "conclusion"
+          }
+        ]
+      },
+      {
+        "assignment": "middle-value",
+        "repeat": 2,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "rectangle-area",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "reverse-chunks",
+        "repeat": 2,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "safe-ratio",
+        "repeat": 2,
+        "expected": {
+          "error_type": "runtime",
+          "line": 4
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "signed-point",
+        "repeat": 2,
+        "expected": {
+          "error_type": "function_parameter",
+          "line": 4
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "sum-inclusive",
+        "repeat": 2,
+        "expected": {
+          "error_type": "boundary",
+          "line": 3
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "text-tail",
+        "repeat": 2,
+        "expected": {
+          "error_type": "data_structure",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "threshold-label",
+        "repeat": 2,
+        "expected": {
+          "error_type": "boundary",
+          "line": 2
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "trim-line",
+        "repeat": 2,
+        "expected": {
+          "error_type": "logic",
+          "line": 1
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      },
+      {
+        "assignment": "zero-fallback",
+        "repeat": 2,
+        "expected": {
+          "error_type": "runtime",
+          "line": 3
+        },
+        "prediction": null,
+        "outcome": "finished",
+        "steps": [
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "ok"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "other"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "status": "not_found"
+          },
+          {
+            "kind": "thought"
+          },
+          {
+            "kind": "action"
+          },
+          {
+            "kind": "observation",
+            "reason": "no_match",
+            "status": "safe"
+          }
+        ]
+      }
+    ]
+  }
+}

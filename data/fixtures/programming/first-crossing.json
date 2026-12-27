@@ -1,0 +1,39 @@
+{
+  "id": "first-crossing",
+  "origin": "synthetic_development",
+  "title": "累计达到目标的时刻",
+  "statement": "第一行给正阈值，第二行给非负整数序列。输出累计首次达到阈值的位置（从 1 开始），始终未达到则输出 0。",
+  "input_spec": "阈值换行后接整数序列",
+  "output_spec": "一个位置",
+  "knowledge_points": [
+    "PY-01-03"
+  ],
+  "reference": "target = int(input())\ntotal = 0\nfor i, n in enumerate(map(int, input().split()), 1):\n    total += n\n    if total >= target:\n        print(i)\n        break\nelse:\n    print(0)\n",
+  "incorrect": "target = int(input())\ntotal = 0\nfor i, n in enumerate(map(int, input().split()), 1):\n    total += n\n    if total > target:\n        print(i)\n        break\nelse:\n    print(0)\n",
+  "error_type": "boundary",
+  "root_cause": "首次恰好达到阈值时未停止。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "5\n2 3 1\n",
+      "stdout": "2\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "5\n2\n",
+      "stdout": "0\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "累计",
+      "大于等于",
+      "立即停止"
+    ]
+  ]
+}

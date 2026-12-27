@@ -1,0 +1,38 @@
+{
+  "id": "signed-point",
+  "origin": "synthetic_development",
+  "title": "计算函数的带符号值",
+  "statement": "读两个整数 a、b，用函数求 a 减 b，输出一个整数。",
+  "input_spec": "a b",
+  "output_spec": "一个整数",
+  "knowledge_points": [
+    "PY-01-04"
+  ],
+  "reference": "def calc(a, b):\n    return a - b\nx, y = map(int, input().split())\nprint(calc(x, y))\n",
+  "incorrect": "def calc(a, b):\n    return a - b\nx, y = map(int, input().split())\nprint(calc(y, x))\n",
+  "error_type": "function_parameter",
+  "root_cause": "调用时位置参数交换。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "8 3\n",
+      "stdout": "5\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "0 2\n",
+      "stdout": "-2\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "依次传入x和y",
+      "求差"
+    ]
+  ]
+}

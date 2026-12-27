@@ -1,0 +1,10 @@
+{
+  "id": "demo-square",
+  "title": "虚构验收题：整数平方",
+  "origin": "synthetic_demo",
+  "cases": [
+    {"id": "positive", "stdin": "3\n", "stdout": "9\n"},
+    {"id": "zero", "stdin": "0\n", "stdout": "0\n"},
+    {"id": "negative", "stdin": "-4\n", "stdout": "16\n"}
+  ]
+}

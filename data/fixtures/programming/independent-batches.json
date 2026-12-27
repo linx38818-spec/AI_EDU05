@@ -1,0 +1,56 @@
+{
+  "id": "independent-batches",
+  "origin": "synthetic_development",
+  "title": "分别收集两批标签",
+  "statement": "读两行非空标签。用同一个函数收集两次，每次省略可选容器参数。每行输出该批唯一标签。",
+  "input_spec": "两行标签",
+  "output_spec": "两行标签",
+  "knowledge_points": [
+    "PY-01-04"
+  ],
+  "reference": "def collect(label, seen=None):\n    if seen is None: seen = []\n    seen.append(label)\n    return seen\nprint(*collect(input()))\nprint(*collect(input()))\n",
+  "incorrect": "def collect(label, seen=[]):\n    if seen is None: seen = []\n    seen.append(label)\n    return seen\nprint(*collect(input()))\nprint(*collect(input()))\n",
+  "error_type": "function_parameter",
+  "root_cause": "两次省略参数时复用了同一个默认列表。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "A\nB\n",
+      "stdout": "A\nB\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "x\nx\n",
+      "stdout": "x\nx\n"
+    }
+  ],
+  "verification": {
+    "id": "mutable_default",
+    "line": 1,
+    "before": "def collect(label, seen=[]):",
+    "after": "def collect(label, seen=None):",
+    "requires_rule": "E002",
+    "hints": [
+      "第二次省略容器参数时，添加标签之前容器中已有些什么？",
+      "比较默认对象创建的时机与函数被调用的时机。",
+      "设想两次填写独立表单，画出每次向哪张清单追加条目。"
+    ],
+    "diagnosis_type": "function_parameter"
+  },
+  "solution_cues": [
+    [
+      "默认值改为none",
+      "创建空列表"
+    ],
+    [
+      "默认参数设为none",
+      "函数内",
+      "新建列表"
+    ]
+  ]
+}

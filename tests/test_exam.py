@@ -305,8 +305,8 @@ class TestExamAuthIsolation(ExamBase):
         self.assertEqual(cm.exception.status, 403)
 
 
-class TestRealSelectionPaper(DBTestCase):
-    """真卷体检：结构、分值、答案键自洽。改题之后这条会立刻红。"""
+class TestPublicDemoSelectionPaper(DBTestCase):
+    """用独立合成试卷核验结构、分值和答案键。"""
 
     def setUp(self):
         super().setUp()
@@ -316,7 +316,7 @@ class TestRealSelectionPaper(DBTestCase):
         import seed as seed_mod
 
         seed_mod.seed_course()
-        self.spec = paper.import_paper(ROOT / "data" / "seed" / "exam_ml_selection.yaml")
+        self.spec = paper.import_paper(ROOT / "data" / "seed" / "exam_ml_demo.yaml")
 
     def test_blueprint_matches_measurement_plan(self):
         self.assertEqual(self.spec.total_score, 100.0)
@@ -336,7 +336,7 @@ class TestRealSelectionPaper(DBTestCase):
         paper.publish(self.spec.exam_id)
         st = state_repo.upsert_student("9001", "满分考生", "2026级", "专升本")
         tk = session.issue_tickets(self.spec.exam_id, [st])[0]
-        r = session.start("ML-SELECT-2026", "9001", tk["ticket"])
+        r = session.start(self.spec.code, "9001", tk["ticket"])
         v = session.view(r["token"])
         for it in v.items:
             q = bank.get(it["question_id"])

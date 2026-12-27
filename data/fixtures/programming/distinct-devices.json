@@ -1,0 +1,38 @@
+{
+  "id": "distinct-devices",
+  "origin": "synthetic_development",
+  "title": "统计唯一设备编号",
+  "statement": "读一行设备编号，输出不同编号个数。",
+  "input_spec": "编号序列",
+  "output_spec": "一个整数",
+  "knowledge_points": [
+    "PY-02-03"
+  ],
+  "reference": "devices = input().split()\nprint(len(set(devices)))\n",
+  "incorrect": "devices = input().split()\nprint(len(devices))\n",
+  "error_type": "data_structure",
+  "root_cause": "没有消除重复编号。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "a b a\n",
+      "stdout": "2\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "\n",
+      "stdout": "0\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "转成集合",
+      "取长度"
+    ]
+  ]
+}

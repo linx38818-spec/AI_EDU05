@@ -1,0 +1,43 @@
+{
+  "id": "empty-list-tail",
+  "origin": "synthetic_development",
+  "title": "取最近一次状态",
+  "statement": "读一行状态序列，输出最后一项，空行输出 none。",
+  "input_spec": "状态序列",
+  "output_spec": "状态或 none",
+  "knowledge_points": [
+    "PY-02-01"
+  ],
+  "reference": "items = input().split()\nprint(items[-1] if items else 'none')\n",
+  "incorrect": "items = input().split()\nprint(items[-1])\n",
+  "error_type": "boundary",
+  "root_cause": "没有处理空序列。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "warm cold\n",
+      "stdout": "cold\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "\n",
+      "stdout": "none\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "先判断列表是否为空",
+      "输出none",
+      "最后一项"
+    ],
+    [
+      "前置一个备用值",
+      "取拼接后序列末项"
+    ]
+  ]
+}

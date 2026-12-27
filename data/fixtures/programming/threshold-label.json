@@ -1,0 +1,39 @@
+{
+  "id": "threshold-label",
+  "origin": "synthetic_development",
+  "title": "判定最低发货量",
+  "statement": "数量至少为 12 时输出 ready，否则输出 wait。",
+  "input_spec": "一个非负整数",
+  "output_spec": "ready 或 wait",
+  "knowledge_points": [
+    "PY-01-03"
+  ],
+  "reference": "n = int(input())\nprint('ready' if n >= 12 else 'wait')\n",
+  "incorrect": "n = int(input())\nprint('ready' if n > 12 else 'wait')\n",
+  "error_type": "boundary",
+  "root_cause": "阈值应包含恰好 12。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "15\n",
+      "stdout": "ready\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "12\n",
+      "stdout": "ready\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "大于等于12",
+      "ready",
+      "wait"
+    ]
+  ]
+}

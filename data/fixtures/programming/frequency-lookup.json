@@ -1,0 +1,39 @@
+{
+  "id": "frequency-lookup",
+  "origin": "synthetic_development",
+  "title": "查询货品出现次数",
+  "statement": "第一行为待查字符串，第二行为库存编号序列，输出待查编号出现次数。",
+  "input_spec": "查询编号换行后接库存编号",
+  "output_spec": "一个整数",
+  "knowledge_points": [
+    "PY-02-03"
+  ],
+  "reference": "key = input()\ncounts = {}\nfor item in input().split():\n    counts[item] = counts.get(item, 0) + 1\nprint(counts.get(key, 0))\n",
+  "incorrect": "key = input()\ncounts = {}\nfor item in input().split():\n    counts[item] = counts.get(item, 0) + 1\nprint(counts[key])\n",
+  "error_type": "data_structure",
+  "root_cause": "直接索引不存在的键触发 KeyError。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "a\na b a\n",
+      "stdout": "2\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "c\na\n",
+      "stdout": "0\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "用get",
+      "默认值为0",
+      "输出"
+    ]
+  ]
+}

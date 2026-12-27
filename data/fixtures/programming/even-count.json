@@ -1,0 +1,39 @@
+{
+  "id": "even-count",
+  "origin": "synthetic_development",
+  "title": "统计偶数数目",
+  "statement": "读一行空格分隔的整数，允许空行。输出偶数个数。",
+  "input_spec": "整数序列",
+  "output_spec": "一个非负整数",
+  "knowledge_points": [
+    "PY-01-03"
+  ],
+  "reference": "nums = map(int, input().split())\nprint(sum(n % 2 == 0 for n in nums))\n",
+  "incorrect": "nums = map(int, input().split())\nprint(sum(n % 2 == 1 for n in nums))\n",
+  "error_type": "logic",
+  "root_cause": "条件把奇偶判断写反。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "2 3 6\n",
+      "stdout": "2\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "\n",
+      "stdout": "0\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "除以2",
+      "余数为0",
+      "计数"
+    ]
+  ]
+}

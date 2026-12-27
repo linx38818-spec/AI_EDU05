@@ -1,0 +1,38 @@
+{
+  "id": "box-label",
+  "origin": "synthetic_development",
+  "title": "生成样品盒标签",
+  "statement": "读一个编号，输出前缀 BOX- 和原编号拼接成的标签。",
+  "input_spec": "一行样品编号",
+  "output_spec": "一行标签",
+  "knowledge_points": [
+    "PY-01-01"
+  ],
+  "reference": "label = input()\nprint('BOX-' + label)\n",
+  "incorrect": "label = input()\nprint('BOX-' + label\n",
+  "error_type": "syntax",
+  "root_cause": "输出表达式左括号未闭合。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "A2\n",
+      "stdout": "BOX-A2\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "0\n",
+      "stdout": "BOX-0\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "在末尾补",
+      "右括号"
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "rectangle-area",
+  "origin": "synthetic_development",
+  "title": "矩形面积",
+  "statement": "读一行两个非负整数长和宽，用函数求面积，输出面积。",
+  "input_spec": "长 宽",
+  "output_spec": "一个整数",
+  "knowledge_points": [
+    "PY-01-02"
+  ],
+  "reference": "def area(w, h):\n    return w * h\nw, h = map(int, input().split())\nprint(area(w, h))\n",
+  "incorrect": "def area(w, h):\n    return w + h\nw, h = map(int, input().split())\nprint(area(w, h))\n",
+  "error_type": "logic",
+  "root_cause": "面积函数把相乘写成相加。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "3 5\n",
+      "stdout": "15\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "0 7\n",
+      "stdout": "0\n"
+    },
+    {
+      "id": "extra",
+      "stdin": "2 2\n",
+      "stdout": "4\n"
+    }
+  ],
+  "verification": {
+    "id": "wrong_area_operator",
+    "line": 2,
+    "before": "    return w + h",
+    "after": "    return w * h",
+    "requires_rule": null,
+    "hints": [
+      "长为 3、宽为 5 时，函数返回值和画方格得到的面积分别是多少？",
+      "核对函数里组合长宽的运算是否对应面积含义。",
+      "类似地，一个长方形可画成多排方格，先按排核算格子个数。"
+    ],
+    "diagnosis_type": "logic"
+  },
+  "solution_cues": [
+    [
+      "把加法改成乘法",
+      "返回"
+    ],
+    [
+      "长乘以宽",
+      "输出"
+    ],
+    [
+      "每排格数",
+      "排数乘进去"
+    ]
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "ascii-vowels",
+  "origin": "synthetic_development",
+  "title": "统计英文元音",
+  "statement": "统计一行 ASCII 文本中的 a/e/i/o/u，忽略大小写。",
+  "input_spec": "一行 ASCII 文本",
+  "output_spec": "一个整数",
+  "knowledge_points": [
+    "PY-01-03"
+  ],
+  "reference": "s = input().lower()\nprint(sum(ch in 'aeiou' for ch in s))\n",
+  "incorrect": "s = input()\nprint(sum(ch in 'aeiou' for ch in s))\n",
+  "error_type": "logic",
+  "root_cause": "没有统一字母大小写。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "Apple\n",
+      "stdout": "2\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "\n",
+      "stdout": "0\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "转换为小写",
+      "统计",
+      "aeiou"
+    ]
+  ]
+}

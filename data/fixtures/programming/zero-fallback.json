@@ -1,0 +1,38 @@
+{
+  "id": "zero-fallback",
+  "origin": "synthetic_development",
+  "title": "非法整数回退",
+  "statement": "读取一行，用 int 解析。解析失败时输出 0，否则输出解析值。",
+  "input_spec": "一行字符串",
+  "output_spec": "一个整数",
+  "knowledge_points": [
+    "PY-03-05"
+  ],
+  "reference": "try:\n    print(int(input()))\nexcept ValueError:\n    print(0)\n",
+  "incorrect": "try:\n    print(int(input()))\nexcept TypeError:\n    print(0)\n",
+  "error_type": "runtime",
+  "root_cause": "捕获了不对应的异常类型。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "-4\n",
+      "stdout": "-4\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "bad\n",
+      "stdout": "0\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "捕获valueerror",
+      "输出0"
+    ]
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "trim-line",
+  "origin": "synthetic_development",
+  "title": "去掉两端空格",
+  "statement": "去掉输入行首尾的 ASCII 空格，保留中间内容。",
+  "input_spec": "一行字符串",
+  "output_spec": "一行字符串",
+  "knowledge_points": [
+    "PY-02-01"
+  ],
+  "reference": "print(input().strip(' '))\n",
+  "incorrect": "print(input().lstrip(' '))\n",
+  "error_type": "logic",
+  "root_cause": "只移除了左端空格。",
+  "verification_method": "同输入在两个独立 Docker 容器中运行，比较 UTF-8 解码后的标准输出全文。",
+  "case_roles": {
+    "normal": "normal",
+    "boundary": "boundary"
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "stdin": "  a b  \n",
+      "stdout": "a b\n"
+    },
+    {
+      "id": "boundary",
+      "stdin": "   \n",
+      "stdout": "\n"
+    }
+  ],
+  "solution_cues": [
+    [
+      "strip",
+      "首尾",
+      "输出"
+    ]
+  ]
+}
