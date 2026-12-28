@@ -40,6 +40,17 @@ python -m pytest -ra
 python -m pytest -q tests/test_programming_execution.py tests/test_programming_r02_docker.py tests/test_programming_stage07.py
 ```
 
+| 公开交付条件 | 收集 | 通过 | 跳过 |
+| --- | ---: | ---: | ---: |
+| 默认 unittest | 464 | 451 | 13 |
+| 启用专用 Docker 和可选本机回环的 unittest | 464 | 464 | 0 |
+| 默认 pytest | 488 | 475 | 13 |
+| 启用专用 Docker 和可选本机回环的 pytest | 488 | 488 | 0 |
+
+按相同 Python 和依赖运行，默认配置的跳过包括 12 项专用 Docker 测试和 1 项可选本机回环测试。四种配置均无失败、无错误。Node.js 和本机回环要求见下文。
+
+研究基线另一套 unittest 记录为 483 项，479 项通过、4 项因缺少外部 DAC-3D 仓库而跳过。公开版省去了上游知识点匹配测试模块的 19 项，另将 3 项真实试卷测试换用相同规格及断言的公开合成试卷。两套测试结果分别报告。[详细验证](docs/AI_EDU05/GITHUB_ENGINEERING_VERIFICATION.md)
+
 `unittest` 收集 `TestCase` 测试。`pytest` 还会收集使用 pytest fixture 的函数测试。全量运行时，启用真实 Docker 测试需按[部署说明](docs/AI_EDU05/DEPLOYMENT.md)设置专用引擎、镜像和 `AIEDU05_RUN_DOCKER_TESTS=1`。可选的本机 HTTP 结构化传输测试使用 `AIEDU05_RUN_LOOPBACK=1`。前端逻辑用例需要 Node.js。测试中的其他回环服务需能绑定本机端口。[具体跳过原因与实测结果](docs/AI_EDU05/GITHUB_ENGINEERING_VERIFICATION.md)
 
 ## MCP 工具与答辩扩展
@@ -69,3 +80,5 @@ python -m pytest -q tests/test_programming_data_and_rules.py -k old_client
 - 公开课程、试卷、20 道编程题和护栏样例用于功能验证。考试题面、测试数据和标签属于公开合成夹具。R02 原始数据、隐藏用例、评审记录和模型原始请求由研究工作区受控保管。
 
 查看[逐项版本说明](RELEASE_STATUS.md)、[上游与第三方署名](NOTICE.md)和[正式实验协议](docs/AI_EDU05/AI_EDU05_FORMAL_EXPERIMENT_PROTOCOL.md)。
+
+[147 个核心运行文件的 SHA-256 证据与公开核验方法](docs/AI_EDU05/core-integrity/README.md)。

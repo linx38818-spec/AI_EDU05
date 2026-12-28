@@ -35,3 +35,15 @@ Run from the repository root. pytest also collects function-based tests. Docker 
 ## Version and data
 
 The defense and R02 engineering baseline is research commit `c945ce098d58f080cc18674a1c0f62a78996f7d4`. The public code snapshot is `c76b7f5e06ab7db4ab93be3683ca590b5cabe917`. The final documentation commit is identified by [`ai-edu05-final-c945ce0`](https://github.com/linx38818-spec/AI_EDU05/tree/ai-edu05-final-c945ce0). Public course materials, questions, and guardrail examples are synthetic fixtures. The controlled research archive holds the formal data and raw records. See [the release mapping](RELEASE_STATUS.md), [architecture](docs/AI_EDU05/SYSTEM_ARCHITECTURE.md) and [upstream notices](NOTICE.md).
+
+
+### Public test matrix
+
+| Setup | Passed | Skipped |
+| --- | ---: | ---: |
+| Default unittest | 451 | 13 |
+| unittest with dedicated Docker and optional local HTTP check | 464 | 0 |
+| Default pytest | 475 | 13 |
+| pytest with dedicated Docker and optional local HTTP check | 488 | 0 |
+
+All four runs had no failures or errors. The separate research-baseline unittest suite collected 483 tests, with 479 passing and 4 DAC-3D adapter skips. The public suite omits 19 upstream knowledge-point matching tests and replaces three real-exam tests with equivalent synthetic-paper tests. [Core file SHA-256 evidence and verification](docs/AI_EDU05/core-integrity/README.md)
