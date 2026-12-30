@@ -1,0 +1,8 @@
+primary_attribution,description,b_count,b_denominator,b_pct,d_count,d_denominator,d_pct,combined_count,combined_denominator,combined_pct
+correct_location_probe_not_applicable,正确行，所试探针不适用,63,194,32.47,64,182,35.16,127,376,33.78
+existing_reference_equivalent_option_not_chosen,正确行有结构相符选项，实际未选,51,194,26.29,44,182,24.18,95,376,25.27
+correct_location_variant_not_supported,正确行，副本复测未获支持,41,194,21.13,39,182,21.43,80,376,21.28
+no_correct_location_proposed,没有正确候选（含为空）,37,194,19.07,34,182,18.68,71,376,18.88
+correct_location_interrupted,正确行送验时限中断,1,194,0.52,0,182,0.00,1,376,0.27
+incomplete_engineering,工程不完整,1,194,0.52,1,182,0.55,2,376,0.53
+total,合计,194,194,100.00,182,182,100.00,376,376,100.00

@@ -75,8 +75,8 @@ python -m pytest -q tests/test_programming_data_and_rules.py -k old_client
 
 ## 交付版本与测试数据
 
-- 答辩及 R02 工程基线为本机研究提交 `c945ce098d58f080cc18674a1c0f62a78996f7d4`。
-- 公开工程内容提交为 `c76b7f5e06ab7db4ab93be3683ca590b5cabe917`。封版提交补齐了发布文档，公开交付的确切提交由 [`ai-edu05-final-c945ce0` 标签](https://github.com/linx38818-spec/AI_EDU05/tree/ai-edu05-final-c945ce0) 指定。在本机可执行 `git rev-parse 'ai-edu05-final-c945ce0^{commit}'` 读取完整 SHA。
+- 最终研究基线为 `c945ce0`（完整提交 `c945ce098d58f080cc18674a1c0f62a78996f7d4`），用于答辩及 R02 正式实验。
+- 公开工程内容提交为 `c76b7f5e06ab7db4ab93be3683ca590b5cabe917`。封版提交补齐了发布文档，公开交付的确切提交由 [`ai-edu05-final-c945ce0` 标签](https://github.com/linx38818-spec/AI_EDU05/tree/ai-edu05-final-c945ce0) 指定。在本机可执行 `git rev-parse 'ai-edu05-final-c945ce0^{commit}'` 读取完整 SHA。最终交付标签仍指向 `40d2e3e4e76fa42e51b1225a38734da85e98b3ce`。后续文档、博客及数据核验资料更新仅保留在 `main`。
 - 公开课程、试卷、20 道编程题和护栏样例用于功能验证。考试题面、测试数据和标签属于公开合成夹具。R02 原始数据、隐藏用例、评审记录和模型原始请求由研究工作区受控保管。
 
 查看[逐项版本说明](RELEASE_STATUS.md)、[上游与第三方署名](NOTICE.md)和[正式实验协议](docs/AI_EDU05/AI_EDU05_FORMAL_EXPERIMENT_PROTOCOL.md)。
@@ -89,3 +89,5 @@ python -m pytest -q tests/test_programming_data_and_rules.py -k old_client
 - [确定性 Agent 与 ReAct 实战对比：从 2000 次实验看验证准确性与覆盖率的权衡](docs/blogs/02-deterministic-agent-vs-react.md)
 
 [博客导航、图表与公开汇总数据](docs/blogs/README.md)
+
+[R02 正式数据与论文 v1.3.0 一致性核查](docs/blogs/r02-data-consistency-audit.md)。
