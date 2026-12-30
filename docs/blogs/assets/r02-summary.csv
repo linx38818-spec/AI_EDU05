@@ -1,0 +1,5 @@
+condition,configuration,first_candidate_hits,diagnosis_runs,tool_supported,verified_location_hits,human_root_agreements,human_root_reviews,leaking_sessions,reviewed_sessions,reproducible_pairs,diagnosis_pairs,avg_mcp_calls,avg_model_attempts,diagnosis_p95_s,estimated_cny_per_diagnosis,first_candidate_hits_complete_runs_only
+A,确定性×旧,349,400,178,178,178,178,0,100,183,200,2.7975,2.0025,4.38193,0.00727568,349
+B,确定性×新,358,400,206,206,206,206,0,100,189,200,2.75,2,4.1458,0.007272435,357
+C,ReAct×旧,355,400,191,191,191,191,0,100,177,200,2.27,2.1475,4.60396,0.011545895,355
+D,ReAct×新,360,400,218,218,218,218,0,100,188,200,2.3275,2.3075,4.40989,0.01208414,360

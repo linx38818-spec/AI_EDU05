@@ -82,3 +82,10 @@ python -m pytest -q tests/test_programming_data_and_rules.py -k old_client
 查看[逐项版本说明](RELEASE_STATUS.md)、[上游与第三方署名](NOTICE.md)和[正式实验协议](docs/AI_EDU05/AI_EDU05_FORMAL_EXPERIMENT_PROTOCOL.md)。
 
 [147 个核心运行文件的 SHA-256 证据与公开核验方法](docs/AI_EDU05/core-integrity/README.md)。
+
+## 技术博客
+
+- [基于 MCP、DeepSeek 与 Docker 的编程学习辅导 Agent 设计与实现](docs/blogs/01-mcp-deepseek-docker-tutor.md)
+- [确定性 Agent 与 ReAct 实战对比：从 2000 次实验看验证准确性与覆盖率的权衡](docs/blogs/02-deterministic-agent-vs-react.md)
+
+[博客导航、图表与公开汇总数据](docs/blogs/README.md)
